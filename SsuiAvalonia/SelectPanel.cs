@@ -305,7 +305,7 @@ public class SelectPanel : ThemedTemplatedControl, IAddChild
         item.HighlightBrush = HighlightBrush;
         item.ClickBrush = ClickBrush;
         item.IsSelectedChanged += Item_SelectionChanged;
-        item.ApplyColorScheme(ColorScheme);
+        // item.ApplyColorScheme(ColorScheme);
     }
 
     /// <inheritdoc/>

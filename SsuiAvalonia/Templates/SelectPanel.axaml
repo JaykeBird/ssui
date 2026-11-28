@@ -1,44 +1,117 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:flat="clr-namespace:SolidShineUi" >
+                    xmlns:flat="clr-namespace:SolidShineUi" 
+                    xmlns:utils="clr-namespace:SolidShineUi.Utils" >
 
     <ResourceDictionary.MergedDictionaries>
         <ResourceInclude Source="avares://SolidShineUi.Avalonia/Templates/Buttons.axaml" />
         <ResourceInclude Source="avares://SolidShineUi.Avalonia/Templates/Menus.axaml" />
+        <ResourceInclude Source="avares://SolidShineUi.Avalonia/Templates/CheckBox.axaml" />
     </ResourceDictionary.MergedDictionaries>
 
     <Design.PreviewWith>
-		<Border Background="LightGray" Height="200" Width="160">
-			<flat:SelectPanel Margin="10" MultiSelect="True" >
-				<flat:FlatButton TransparentBack="True" Content="Lemon" HorizontalContentAlignment="Left" SelectOnClick="True" />
-				<flat:FlatButton TransparentBack="True" Content="Lime" HorizontalContentAlignment="Left" SelectOnClick="True" />
-			</flat:SelectPanel>
-		</Border>
+        <Border Background="LightGray" Height="200" Width="160">
+            <flat:SelectPanel Margin="10" MultiSelect="True" HighlightBrush="Orange" ClickBrush="Green" >
+                <!-- <flat:FlatButton TransparentBack="True" Content="Lemon" HorizontalContentAlignment="Left" SelectOnClick="True" />
+                <flat:FlatButton TransparentBack="True" Content="Lime" HorizontalContentAlignment="Left" SelectOnClick="True" />-->
+                <flat:SelectableItem Text="Lemon" />
+                <flat:SelectableItem Text="Lime" />
+            </flat:SelectPanel>
+        </Border>
     </Design.PreviewWith>
 
 
     <ControlTheme x:Key="{x:Type flat:SelectPanel}" TargetType="flat:SelectPanel">
         <Setter Property="Background" Value="White" />
         <Setter Property="BorderBrush" Value="Black" />
-		<Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Focusable" Value="True" />
+        <Setter Property="BorderThickness" Value="1" />
+        <!--<Setter Property="Focusable" Value="True" />-->
         <Setter Property="Template">
             <ControlTemplate TargetType="{x:Type flat:SelectPanel}">
-				<Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}"
-						Background="{TemplateBinding Background}">
-					<ScrollViewer x:Name="PART_Sv" Margin="{TemplateBinding Padding}"
-								  VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}" HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}">
-						<ItemsControl x:Name="PART_Ic" ItemsSource="{TemplateBinding ItemsSource}" >
-							<ItemsControl.ItemsPanel>
-								<ItemsPanelTemplate>
-									<StackPanel Orientation="Vertical" />
-								</ItemsPanelTemplate>
-							</ItemsControl.ItemsPanel>
-						</ItemsControl>
-					</ScrollViewer> 
-				</Border> 
+                <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}"
+                        Background="{TemplateBinding Background}">
+                    <ScrollViewer x:Name="PART_Sv" Margin="{TemplateBinding Padding}"
+                                  VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}" HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}">
+                        <ItemsControl x:Name="PART_Ic" ItemsSource="{TemplateBinding ItemsSource}" >
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Vertical" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+                    </ScrollViewer> 
+                </Border> 
             </ControlTemplate>
         </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type flat:SelectableItem}" TargetType="flat:SelectableItem">
+        <Setter Property="Background" Value="#01FFFFFF" />
+        <Setter Property="BorderBrush" Value="Black" />
+        <Setter Property="HighlightBrush" Value="LightGray" />
+        <!--<Setter Property="HighlightForeground" Value="Orange" />-->
+        <Setter Property="MinHeight" Value="24" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Template">
+            <ControlTemplate TargetType="{x:Type flat:SelectableItem}">
+                <utils:ForeBorder BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                                  Foreground="{TemplateBinding Foreground}" Background="{TemplateBinding Background}" x:Name="btn_Border"
+                                  VerticalAlignment="Stretch" >
+                    <Grid ColumnDefinitions="Auto,Auto,Auto,100*,Auto" VerticalAlignment="Stretch" >
+                        <Border BorderThickness="0" Grid.Column="1" x:Name="indent" Width="{TemplateBinding Indent}" Height="5" />
+                        <Image x:Name="image" Grid.Column="2" Margin="4"/>
+                        <flat:CheckBox Grid.Column="1" Margin="2,0" x:Name="chkSel" Focusable="False"
+                                       IsVisible="{TemplateBinding ShowCheckbox}" CheckState="{TemplateBinding CheckboxState}" />
+                        <flat:ClickSelectTextBox x:Name="txtText" Grid.Column="3" HorizontalAlignment="Stretch" Margin="1,0,0,0" VerticalAlignment="Center"
+                                                 IsVisible="False" SelectOnFocus="{TemplateBinding SelectOnFocusTextEdit}" 
+                                                 Padding="2,0,0,0" VerticalContentAlignment="Center" HorizontalContentAlignment="Left" />
+                        <flat:LinkTextBlock x:Name="lblText" Grid.Column="3" HorizontalAlignment="Left" Margin="4,0,0,0" VerticalAlignment="Center" 
+                                            TextBrush="{TemplateBinding Foreground}" HighlightBrush="{TemplateBinding HighlightForeground}"
+                                            TextTrimming="CharacterEllipsis" Text="{TemplateBinding Text}" 
+                                            UnderlineOnHighlight="{TemplateBinding AllowTextEditing}" Focusable="{TemplateBinding AllowTextEditing}" />
+                        <TextBlock x:Name="lblRightText" Grid.Column="4" HorizontalAlignment="Right" Margin="0,0,0,0" VerticalAlignment="Center"
+                                    Text="{TemplateBinding RightText}" MinWidth="{TemplateBinding RightTextMinWidth}" />
+                    </Grid>
+                </utils:ForeBorder>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^[IsSelected=true] /template/ utils|ForeBorder#btn_Border" >
+            <Setter Property="Background" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=SelectedBrush}" />
+            <Setter Property="BorderBrush" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BorderSelectedBrush}" />
+            <!--<Setter Property="BorderThickness" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BorderSelectionThickness}" />-->
+            <Setter Property="Foreground" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=SelectedForeground}" />
+        </Style>
+
+        <!--<Style Selector="^[IsSelected=true,TransparentBack=true] /template/ Border#btn_Border" >
+            <Setter Property="Background" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=SelectedBrush}" />
+        </Style>-->
+
+        <Style Selector="^:disabled">
+            <Setter Property="Focusable" Value="False" />
+        </Style>
+
+        <Style Selector="^:disabled /template/ ContentPresenter#btn_Cc">
+            <Setter Property="Opacity" Value="0.6" />
+        </Style>
+
+        <Style Selector="^:disabled /template/ utils|ForeBorder#btn_Border" >
+            <Setter Property="Background" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DisabledBrush}" />
+            <Setter Property="BorderBrush" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BorderDisabledBrush}" />
+            <Setter Property="Foreground" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DisabledForeground}" />
+        </Style>
+
+        <Style Selector="^:pointerover /template/ utils|ForeBorder#btn_Border">
+            <Setter Property="Background" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=HighlightBrush}" />
+            <Setter Property="BorderBrush" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BorderHighlightBrush}" />
+            <Setter Property="Foreground" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=HighlightForeground}" />
+        </Style>
+
+        <Style Selector="^[IsPressed=true] /template/ utils|ForeBorder#btn_Border">
+            <Setter Property="Background" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ClickBrush}" />
+            <Setter Property="BorderBrush" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BorderHighlightBrush}" />
+            <Setter Property="Foreground" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=HighlightForeground}" />
+        </Style>
     </ControlTheme>
 
     <!-- 

@@ -106,8 +106,11 @@
 					<TextBlock Text="Tab Content 2" VerticalAlignment="Center" HorizontalAlignment="Center" />
                 </Grid>
             </flat:TabItem>
-            <flat:TabItem Title="Title 3" CanSelect="False" >
-				
+            <flat:TabItem Title="SelectPanel" >
+				<flat:SelectPanel Margin="5">
+					<flat:SelectableItem Text="Item1" />
+					<flat:SelectableItem Text="Item2" />
+                </flat:SelectPanel>
             </flat:TabItem>
 		</flat:TabControl>
     </Grid>
