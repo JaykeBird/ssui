@@ -101,13 +101,17 @@ public class FlatButton : ThemedContentControl, IClickSelectableControl, IComman
         if (cs.IsHighContrast)
         {
             Background = cs.BackgroundColor.ToBrush();
-            HighlightBrush = cs.HighlightColor.ToBrush();
-            SelectedBrush = cs.HighlightColor.ToBrush();
-            BorderHighlightBrush = cs.BorderColor.ToBrush();
-            BorderSelectedBrush = cs.BorderColor.ToBrush();
-            BorderDisabledBrush = cs.DarkDisabledColor.ToBrush();
-            DisabledBrush = cs.BackgroundColor.ToBrush();
+            BorderBrush = cs.BorderColor.ToBrush();
             Foreground = cs.ForegroundColor.ToBrush();
+            DisabledBrush = cs.BackgroundColor.ToBrush();
+            BorderDisabledBrush = cs.DarkDisabledColor.ToBrush();
+            DisabledForeground = cs.DarkDisabledColor.ToBrush();
+            HighlightBrush = cs.HighlightColor.ToBrush();
+            BorderHighlightBrush = cs.BorderColor.ToBrush();
+            HighlightForeground = cs.ForegroundColor.ToBrush();
+            SelectedBrush = cs.HighlightColor.ToBrush();
+            BorderSelectedBrush = cs.BorderColor.ToBrush();
+            SelectedForeground = cs.ForegroundColor.ToBrush();
             ClickBrush = cs.ThirdHighlightColor.ToBrush();
         }
         else
@@ -116,26 +120,32 @@ public class FlatButton : ThemedContentControl, IClickSelectableControl, IComman
             {
                 Background = cs.AccentSecondaryColor.ToBrush();
                 BorderBrush = cs.AccentBorderColor.ToBrush();
-                HighlightBrush = cs.AccentSecondHighlightColor.ToBrush();
+                Foreground = cs.ForegroundColor.ToBrush();
                 DisabledBrush = cs.LightDisabledColor.ToBrush();
                 BorderDisabledBrush = cs.DarkDisabledColor.ToBrush();
-                SelectedBrush = cs.AccentThirdHighlightColor.ToBrush();
+                DisabledForeground = cs.DarkDisabledColor.ToBrush();
+                HighlightBrush = cs.AccentSecondHighlightColor.ToBrush();
                 BorderHighlightBrush = cs.AccentHighlightColor.ToBrush();
+                HighlightForeground = cs.ForegroundColor.ToBrush();
+                SelectedBrush = cs.AccentThirdHighlightColor.ToBrush();
                 BorderSelectedBrush = cs.AccentSelectionColor.ToBrush();
-                Foreground = cs.ForegroundColor.ToBrush();
+                SelectedForeground = cs.ForegroundColor.ToBrush();
                 ClickBrush = cs.AccentThirdHighlightColor.ToBrush();
             }
             else
             {
                 Background = cs.SecondaryColor.ToBrush();
                 BorderBrush = cs.BorderColor.ToBrush();
-                HighlightBrush = cs.SecondHighlightColor.ToBrush();
+                Foreground = cs.ForegroundColor.ToBrush();
                 DisabledBrush = cs.LightDisabledColor.ToBrush();
                 BorderDisabledBrush = cs.DarkDisabledColor.ToBrush();
-                SelectedBrush = cs.ThirdHighlightColor.ToBrush();
+                DisabledForeground = cs.DarkDisabledColor.ToBrush();
+                HighlightBrush = cs.SecondHighlightColor.ToBrush();
                 BorderHighlightBrush = cs.HighlightColor.ToBrush();
+                HighlightForeground = cs.ForegroundColor.ToBrush();
+                SelectedBrush = cs.ThirdHighlightColor.ToBrush();
                 BorderSelectedBrush = cs.SelectionColor.ToBrush();
-                Foreground = cs.ForegroundColor.ToBrush();
+                SelectedForeground = cs.ForegroundColor.ToBrush();
                 ClickBrush = cs.ThirdHighlightColor.ToBrush();
             }
         }
@@ -163,14 +173,15 @@ public class FlatButton : ThemedContentControl, IClickSelectableControl, IComman
         {
             ApplyThemeBinding(BackgroundProperty, SsuiTheme.ButtonBackgroundProperty, theme);
             ApplyThemeBinding(HighlightBrushProperty, SsuiTheme.HighlightBrushProperty, theme);
-            ApplyThemeBinding(DisabledBrushProperty, SsuiTheme.DisabledBackgroundProperty, theme);
-            ApplyThemeBinding(BorderDisabledBrushProperty, SsuiTheme.DisabledBorderBrushProperty, theme);
             ApplyThemeBinding(SelectedBrushProperty, SsuiTheme.SelectedBackgroundBrushProperty, theme);
+            ApplyThemeBinding(DisabledBrushProperty, SsuiTheme.DisabledBackgroundProperty, theme);
             ApplyThemeBinding(BorderHighlightBrushProperty, SsuiTheme.HighlightBorderBrushProperty, theme);
             ApplyThemeBinding(BorderSelectedBrushProperty, SsuiTheme.SelectedBorderBrushProperty, theme);
+            ApplyThemeBinding(BorderDisabledBrushProperty, SsuiTheme.DisabledBorderBrushProperty, theme);
             ApplyThemeBinding(ForegroundProperty, SsuiTheme.ForegroundProperty, theme);
             ApplyThemeBinding(HighlightForegroundProperty, SsuiTheme.HighlightForegroundProperty, theme);
             ApplyThemeBinding(SelectedForegroundProperty, SsuiTheme.SelectedForegroundProperty, theme);
+            ApplyThemeBinding(DisabledForegroundProperty, SsuiTheme.DisabledForegroundProperty, theme);
             ApplyThemeBinding(ClickBrushProperty, SsuiTheme.ClickBrushProperty, theme);
         }
     }
@@ -269,6 +280,15 @@ public class FlatButton : ThemedContentControl, IClickSelectableControl, IComman
     public static readonly StyledProperty<IBrush?> SelectedForegroundProperty
         = AvaloniaProperty.Register<FlatButton, IBrush?>(nameof(SelectedForeground), Colors.Black.ToBrush());
 
+    /// <summary>
+    /// Get or set the brush used for the foreground while the control is disabled.
+    /// </summary>
+    public IBrush? DisabledForeground { get => GetValue(DisabledForegroundProperty); set => SetValue(DisabledForegroundProperty, value); }
+
+    /// <summary>The backing styled property for <see cref="DisabledForeground"/>. See the related property for details.</summary>
+    public static readonly StyledProperty<IBrush?> DisabledForegroundProperty
+        = AvaloniaProperty.Register<FlatButton, IBrush?>(nameof(DisabledForeground), Colors.DimGray.ToBrush());
+
 
     #endregion
 
@@ -327,14 +347,6 @@ public class FlatButton : ThemedContentControl, IClickSelectableControl, IComman
 
     #region Click / Selection Handling
 
-    #region Base Variables
-
-    private bool _isPressed = false;
-    private bool _isRightPressed = false;
-    private bool _isPressedByKey = false;
-
-    #endregion
-
     #region Selection Properties
 
     /// <summary>
@@ -356,9 +368,9 @@ public class FlatButton : ThemedContentControl, IClickSelectableControl, IComman
     /// </summary>
     /// <remarks>
     /// If this is set to <c>false</c>, then this control cannot be selected via any method - even by setting <see cref="IsSelected"/>
-    /// directly. Setting this to <c>false</c> will also deselect this control, if currently selected. For more fine-tuned control, 
-    /// you can use <see cref="SelectOnClick"/> to limit how the user can select this control, while still being able to change the 
-    /// selection status via <see cref="IsSelected"/>.
+    /// directly. Setting this to <c>false</c> will also deselect this control, if currently selected.
+    /// For more fine-tuned control, you can use <see cref="SelectOnClick"/> to limit how the user can select this control, 
+    /// while still being able to change the selection status via <see cref="IsSelected"/>.
     /// </remarks>
     public bool CanSelect { get => GetValue(CanSelectProperty); set => SetValue(CanSelectProperty, value); }
 
@@ -372,10 +384,7 @@ public class FlatButton : ThemedContentControl, IClickSelectableControl, IComman
         {
             if (IsSelected)
             {
-                sel = false;
-
-                ItemSelectionChangedEventArgs re = new ItemSelectionChangedEventArgs(IsSelectedChangedEvent, true, false, SelectionChangeTrigger.DisableSelecting, e.Sender);
-                RaiseEvent(re);
+                SetIsSelectedWithSource(false, SelectionChangeTrigger.DisableSelecting, this);
             }
         }
 
@@ -411,7 +420,6 @@ public class FlatButton : ThemedContentControl, IClickSelectableControl, IComman
         }
     }
 
-    #region SetIsSelectedWithSource
     /// <summary>
     /// Set the <see cref="IsSelected"/> value of this control, while also defining how the selection was changed.
     /// </summary>
@@ -434,7 +442,6 @@ public class FlatButton : ThemedContentControl, IClickSelectableControl, IComman
             }
         }
     }
-    #endregion
 
     #endregion
 
@@ -453,7 +460,7 @@ public class FlatButton : ThemedContentControl, IClickSelectableControl, IComman
         RoutedEvent.Register<FlatButton, RoutedEventArgs>(nameof(CanSelectChanged), RoutingStrategies.Bubble);
 
     /// <summary>
-    /// Raised when the user clicks the button with the right mouse.
+    /// Raised when the <see cref="IsSelected"/> property changes.
     /// </summary>
     public event EventHandler<ItemSelectionChangedEventArgs> IsSelectedChanged
     {
@@ -554,7 +561,11 @@ public class FlatButton : ThemedContentControl, IClickSelectableControl, IComman
 
     #endregion
 
-    #region Click Properties
+    #region Press State Properties
+
+    private bool _isPressed = false;
+    private bool _isRightPressed = false;
+    private bool _isPressedByKey = false;
 
     /// <summary>
     /// The backing styled property for <see cref="ClickMode"/>. See the related property for details.

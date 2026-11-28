@@ -276,35 +276,34 @@ namespace SolidShineUi.Utils
 
         #region Selection Properties
 
-        // TODO: look into removing SelectOnClick from this; I believe selecting is handled fully by the TabControl
+        // don't think I need SelectOnClick; I believe selecting is handled fully by the TabControl
         // but there may be some use in leaving this here in case someone, for some reason, uses this outside of a TabControl
 
-        /// <summary>
-        /// Get or set if this control should change its <see cref="IsSelected"/> value when you click on the control.
-        /// </summary>
-        /// <remarks>
-        /// This allows more fine-tuned control over when and how this control can be selected. If this is <c>false</c>, then the user can only use the checkbox to directly 
-        /// select or deselect this control. You can use <see cref="CanSelect"/> to globally disable selecting this control via any method.
-        /// </remarks>
-        public bool SelectOnClick { get => GetValue(SelectOnClickProperty); set => SetValue(SelectOnClickProperty, value); }
+        ///// <summary>
+        ///// Get or set if this control should change its <see cref="IsSelected"/> value when you click on the control.
+        ///// </summary>
+        ///// <remarks>
+        ///// This allows more fine-tuned control over when and how this control can be selected. If this is <c>false</c>, then the user can only use the checkbox to directly 
+        ///// select or deselect this control. You can use <see cref="CanSelect"/> to globally disable selecting this control via any method.
+        ///// </remarks>
+        //public bool SelectOnClick { get => GetValue(SelectOnClickProperty); set => SetValue(SelectOnClickProperty, value); }
 
-        /// <summary>The backing dependency property for <see cref="SelectOnClick"/>. See the related property for details.</summary>
-        public static readonly StyledProperty<bool> SelectOnClickProperty
-            = AvaloniaProperty.Register<TabDisplayItem, bool>("SelectOnClick", false);
+        ///// <summary>The backing dependency property for <see cref="SelectOnClick"/>. See the related property for details.</summary>
+        //public static readonly StyledProperty<bool> SelectOnClickProperty
+        //    = AvaloniaProperty.Register<TabDisplayItem, bool>(nameof(SelectOnClick), false);
 
         /// <summary>
         /// Get or set if this control can be selected.
         /// </summary>
         /// <remarks>
-        /// If this is set to <c>false</c>, then this control cannot be selected via any method - even programmatically. Setting this to <c>false</c> will also deselect this control, 
-        /// if currently selected. For more fine-tuned control, you can use <see cref="SelectOnClick"/> to limit how the user can select this control, 
-        /// while still being able to change the selection status via <see cref="IsSelected"/>.
+        /// If this is set to <c>false</c>, then this control cannot be selected via any method - even programmatically. 
+        /// Setting this to <c>false</c> will also deselect this control, if currently selected.
         /// </remarks>
         public bool CanSelect { get => GetValue(CanSelectProperty); set => SetValue(CanSelectProperty, value); }
 
         /// <summary>The backing dependency property for <see cref="CanSelect"/>. See the related property for details.</summary>
         public static readonly StyledProperty<bool> CanSelectProperty
-            = AvaloniaProperty.Register<TabDisplayItem, bool>("CanSelect", true);
+            = AvaloniaProperty.Register<TabDisplayItem, bool>(nameof(CanSelect), true);
 
         private void OnCanSelectChanged(AvaloniaPropertyChangedEventArgs e)
         {
@@ -312,10 +311,7 @@ namespace SolidShineUi.Utils
             {
                 if (IsSelected)
                 {
-                    sel = false;
-
-                    ItemSelectionChangedEventArgs re = new ItemSelectionChangedEventArgs(IsSelectedChangedEvent, true, false, SelectionChangeTrigger.DisableSelecting, e.Sender);
-                    RaiseEvent(re);
+                    SetIsSelectedWithSource(false, SelectionChangeTrigger.DisableSelecting, this);
                 }
             }
 
@@ -329,15 +325,13 @@ namespace SolidShineUi.Utils
         /// The backing direct property for <see cref="IsSelected"/>. See the related property for details.
         /// </summary>
         public static readonly DirectProperty<TabDisplayItem, bool> IsSelectedProperty
-            = AvaloniaProperty.RegisterDirect<TabDisplayItem, bool>("IsSelected", (c) => c.IsSelected, (c, v) => c.IsSelected = v);
+            = AvaloniaProperty.RegisterDirect<TabDisplayItem, bool>(nameof(IsSelected), (c) => c.IsSelected, (c, v) => c.IsSelected = v);
 
         /// <summary>
         /// Get or set if this control is currently selected.
         /// </summary>
         /// <remarks>
         /// If <see cref="CanSelect"/> is set to <c>false</c>, then this value will not be changed (silent fail).
-        /// Use <see cref="SelectOnClick"/> to offer control over whether this can be selected via the user interacting with this, without disabling 
-        /// the ability to set this state programmatically.
         /// </remarks>
         public bool IsSelected
         {
@@ -534,10 +528,12 @@ namespace SolidShineUi.Utils
         /// </summary>
         protected void OnClick()
         {
-            if (SelectOnClick)
-            {
-                SetIsSelectedWithSource(!IsSelected, SelectionChangeTrigger.ControlClick, this);
-            }
+            //if (SelectOnClick)
+            //{
+            //    SetIsSelectedWithSource(!IsSelected, SelectionChangeTrigger.ControlClick, this);
+            //}
+
+            SetIsSelectedWithSource(!IsSelected, SelectionChangeTrigger.ControlClick, this);
 
             RoutedEventArgs rre = new RoutedEventArgs(ClickEvent);
             RaiseEvent(rre);

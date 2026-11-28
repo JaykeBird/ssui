@@ -369,14 +369,6 @@ public class SelectableUserControl : ThemedUserControl, ICommandSource, IClickSe
 
     #region Click / Selection Handling
 
-    #region Base Variables
-
-    private bool _isPressed = false;
-    private bool _isRightPressed = false;
-    private bool _isPressedByKey = false;
-
-    #endregion
-
     #region Selection Properties
 
     /// <summary>
@@ -391,7 +383,7 @@ public class SelectableUserControl : ThemedUserControl, ICommandSource, IClickSe
 
     /// <summary>The backing dependency property for <see cref="SelectOnClick"/>. See the related property for details.</summary>
     public static readonly StyledProperty<bool> SelectOnClickProperty
-        = AvaloniaProperty.Register<SelectableUserControl, bool>(nameof(SelectOnClick), false);
+            = FlatButton.SelectOnClickProperty.AddOwner<SelectableUserControl>(new StyledPropertyMetadata<bool>(true));
 
     /// <summary>
     /// Get or set if this control can be selected.
@@ -406,7 +398,7 @@ public class SelectableUserControl : ThemedUserControl, ICommandSource, IClickSe
 
     /// <summary>The backing dependency property for <see cref="CanSelect"/>. See the related property for details.</summary>
     public static readonly StyledProperty<bool> CanSelectProperty
-        = AvaloniaProperty.Register<SelectableUserControl, bool>(nameof(CanSelect), true);
+            = FlatButton.CanSelectProperty.AddOwner<SelectableUserControl>(new StyledPropertyMetadata<bool>(true));
 
     private void OnCanSelectChanged(AvaloniaPropertyChangedEventArgs e)
     {
@@ -414,10 +406,7 @@ public class SelectableUserControl : ThemedUserControl, ICommandSource, IClickSe
         {
             if (IsSelected)
             {
-                sel = false;
-
-                ItemSelectionChangedEventArgs re = new ItemSelectionChangedEventArgs(IsSelectedChangedEvent, true, false, SelectionChangeTrigger.DisableSelecting, e.Sender);
-                RaiseEvent(re);
+                SetIsSelectedWithSource(false, SelectionChangeTrigger.DisableSelecting, this);
             }
         }
 
@@ -431,7 +420,7 @@ public class SelectableUserControl : ThemedUserControl, ICommandSource, IClickSe
     /// The backing direct property for <see cref="IsSelected"/>. See the related property for details.
     /// </summary>
     public static readonly DirectProperty<SelectableUserControl, bool> IsSelectedProperty
-        = AvaloniaProperty.RegisterDirect<SelectableUserControl, bool>(nameof(IsSelected), (fb) => fb.IsSelected, (fb, v) => fb.IsSelected = v);
+        = FlatButton.IsSelectedProperty.AddOwner<SelectableUserControl>((s) => s.IsSelected, (s, v) => s.IsSelected = v, unsetValue: false);
 
     /// <summary>
     /// Get or set if this control is currently selected.
@@ -453,7 +442,6 @@ public class SelectableUserControl : ThemedUserControl, ICommandSource, IClickSe
         }
     }
 
-    #region SetIsSelectedWithSource
     /// <summary>
     /// Set the <see cref="IsSelected"/> value of this control, while also defining how the selection was changed.
     /// </summary>
@@ -476,7 +464,6 @@ public class SelectableUserControl : ThemedUserControl, ICommandSource, IClickSe
             }
         }
     }
-    #endregion
 
     #endregion
 
@@ -596,7 +583,11 @@ public class SelectableUserControl : ThemedUserControl, ICommandSource, IClickSe
 
     #endregion
 
-    #region Click Properties
+    #region Press State Properties
+
+    private bool _isPressed = false;
+    private bool _isRightPressed = false;
+    private bool _isPressedByKey = false;
 
     /// <summary>
     /// The backing styled property for <see cref="ClickMode"/>. See the related property for details.

@@ -25,6 +25,36 @@ public class SplitButton : ThemedContentControl, IClickSelectableControl
 
     }
 
+    /// <inheritdoc/>
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        switch (change.Property.Name)
+        {
+            case nameof(Menu):
+                if (Menu != null)
+                {
+                    Menu.Closing += Menu_Closing;
+                    Menu.Closed += Menu_Closed;
+                }
+                break;
+            case nameof(UseAccentTheme):
+                if (SsuiTheme == null)
+                {
+                    ApplyColorScheme(ColorScheme, UseAccentTheme);
+                }
+                break;
+            case nameof(ColorScheme):
+                ApplyColorScheme(ColorScheme);
+                OnColorSchemeChanged(change);
+                break;
+            case nameof(CanSelect):
+                OnCanSelectChanged(change);
+                break;
+        }
+
+        base.OnPropertyChanged(change);
+    }
+
     #region Appearance
 
     #region Color Scheme
@@ -43,43 +73,6 @@ public class SplitButton : ThemedContentControl, IClickSelectableControl
         ColorSchemeChanged?.Invoke(this, change);
     }
 
-    private void MenuButton_Click(object? sender, RoutedEventArgs e)
-    {
-        if (Menu != null)
-        {
-            Menu.Placement = MenuPlacement;
-            Menu.PlacementTarget = MenuPlacementTarget ?? this;
-            Menu.PlacementRect = MenuPlacementRectangle;
-            Menu.HorizontalOffset = MenuHorizontalOffset;
-            Menu.VerticalOffset = MenuVerticalOffset;
-            Menu.Open(this);
-            Menu.Closing += Menu_Closing;
-            Menu.Closed += Menu_Closed;
-        }
-    }
-
-    /// <inheritdoc/>
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
-    {
-        switch (change.Property.Name)
-        {
-            case nameof(UseAccentTheme):
-                if (SsuiTheme == null)
-                {
-                    ApplyColorScheme(ColorScheme, UseAccentTheme);
-                }
-                break;
-            case nameof(ColorScheme):
-                ApplyColorScheme(ColorScheme);
-                OnColorSchemeChanged(change);
-                break;
-            case nameof(CanSelect):
-                OnCanSelectChanged(change);
-                break;
-        }
-
-        base.OnPropertyChanged(change);
-    }
     /// <summary>
     /// Raised when the <see cref="ColorScheme"/> property has changed.
     /// </summary>
@@ -203,14 +196,15 @@ public class SplitButton : ThemedContentControl, IClickSelectableControl
         {
             ApplyThemeBinding(BackgroundProperty, SsuiTheme.ButtonBackgroundProperty, theme);
             ApplyThemeBinding(HighlightBrushProperty, SsuiTheme.HighlightBrushProperty, theme);
-            ApplyThemeBinding(DisabledBrushProperty, SsuiTheme.DisabledBackgroundProperty, theme);
-            ApplyThemeBinding(BorderDisabledBrushProperty, SsuiTheme.DisabledBorderBrushProperty, theme);
             ApplyThemeBinding(SelectedBrushProperty, SsuiTheme.SelectedBackgroundBrushProperty, theme);
+            ApplyThemeBinding(DisabledBrushProperty, SsuiTheme.DisabledBackgroundProperty, theme);
             ApplyThemeBinding(BorderHighlightBrushProperty, SsuiTheme.HighlightBorderBrushProperty, theme);
             ApplyThemeBinding(BorderSelectedBrushProperty, SsuiTheme.SelectedBorderBrushProperty, theme);
+            ApplyThemeBinding(BorderDisabledBrushProperty, SsuiTheme.DisabledBorderBrushProperty, theme);
             ApplyThemeBinding(ForegroundProperty, SsuiTheme.ForegroundProperty, theme);
             ApplyThemeBinding(HighlightForegroundProperty, SsuiTheme.HighlightForegroundProperty, theme);
             ApplyThemeBinding(SelectedForegroundProperty, SsuiTheme.SelectedForegroundProperty, theme);
+            ApplyThemeBinding(DisabledForegroundProperty, SsuiTheme.DisabledForegroundProperty, theme);
             ApplyThemeBinding(ClickBrushProperty, SsuiTheme.ClickBrushProperty, theme);
         }
     }
@@ -302,6 +296,15 @@ public class SplitButton : ThemedContentControl, IClickSelectableControl
     public static readonly StyledProperty<IBrush?> SelectedForegroundProperty
         = FlatButton.SelectedForegroundProperty.AddOwner<SplitButton>();
 
+    /// <summary>
+    /// Get or set the brush used for the foreground while the control is disabled.
+    /// </summary>
+    [Category("Brushes")]
+    public IBrush? DisabledForeground { get => GetValue(DisabledForegroundProperty); set => SetValue(DisabledForegroundProperty, value); }
+
+    /// <summary>The backing styled property for <see cref="DisabledForeground"/>. See the related property for details.</summary>
+    public static readonly StyledProperty<IBrush?> DisabledForegroundProperty
+        = FlatButton.DisabledForegroundProperty.AddOwner<SplitButton>();
 
     #endregion
 
@@ -474,10 +477,9 @@ public class SplitButton : ThemedContentControl, IClickSelectableControl
             Menu.Placement = MenuPlacement;
             Menu.PlacementTarget = MenuPlacementTarget ?? this;
             Menu.PlacementRect = MenuPlacementRectangle;
-            Menu.HorizontalOffset = 0;
-            Menu.VerticalOffset = -1;
+            Menu.HorizontalOffset = MenuHorizontalOffset;
+            Menu.VerticalOffset = MenuVerticalOffset;
             Menu.Open(this);
-            Menu.Closed += Menu_Closed;
         }
 
         RoutedEventArgs rre = new RoutedEventArgs(MenuClickEvent);
@@ -533,8 +535,8 @@ public class SplitButton : ThemedContentControl, IClickSelectableControl
     /// <summary>
     /// The backing value for the <see cref="Click"/> event. See the related event for more details.
     /// </summary>
-    public static readonly RoutedEvent ClickEvent = RoutedEvent.Register<RoutedEventArgs>(
-        "Click", RoutingStrategies.Bubble, typeof(SplitButton));
+    public static readonly RoutedEvent<RoutedEventArgs> ClickEvent = RoutedEvent.Register<RoutedEventArgs>(
+        nameof(Click), RoutingStrategies.Bubble, typeof(SplitButton));
 
     /// <summary>
     /// Raised when the user clicks on the main button (not the menu button), via a mouse click or via the keyboard.
@@ -548,8 +550,8 @@ public class SplitButton : ThemedContentControl, IClickSelectableControl
     /// <summary>
     /// The backing value for the <see cref="MenuClick"/> event. See the related event for more details.
     /// </summary>
-    public static readonly RoutedEvent MenuClickEvent = RoutedEvent.Register<RoutedEventArgs>(
-        "MenuClick", RoutingStrategies.Bubble, typeof(SplitButton));
+    public static readonly RoutedEvent<RoutedEventArgs> MenuClickEvent = RoutedEvent.Register<RoutedEventArgs>(
+        nameof(MenuClick), RoutingStrategies.Bubble, typeof(SplitButton));
 
     /// <summary>
     /// Raised when the user clicks on the menu button (not the main button), via a mouse click or via the keyboard.
@@ -563,8 +565,8 @@ public class SplitButton : ThemedContentControl, IClickSelectableControl
     /// <summary>
     /// The backing value for the <see cref="RightClick"/> event. See the related event for more details.
     /// </summary>
-    public static readonly RoutedEvent RightClickEvent = RoutedEvent.Register<RoutedEventArgs>(
-        "RightClick", RoutingStrategies.Bubble, typeof(SplitButton));
+    public static readonly RoutedEvent<RoutedEventArgs> RightClickEvent = RoutedEvent.Register<RoutedEventArgs>(
+        nameof(RightClick), RoutingStrategies.Bubble, typeof(SplitButton));
 
     /// <summary>
     /// Raised when the user right-clicks on the button, via a mouse click or via the keyboard.
@@ -582,7 +584,7 @@ public class SplitButton : ThemedContentControl, IClickSelectableControl
         RoutedEvent.Register<SplitButton, ItemSelectionChangedEventArgs>(nameof(IsSelectedChanged), RoutingStrategies.Bubble);
 
     /// <summary>
-    /// Raised when the user clicks the button with the right mouse.
+    /// Raised when the <see cref="IsSelected"/> property changes.
     /// </summary>
     public event EventHandler<ItemSelectionChangedEventArgs> IsSelectedChanged
     {
@@ -597,7 +599,7 @@ public class SplitButton : ThemedContentControl, IClickSelectableControl
         RoutedEvent.Register<SplitButton, RoutedEventArgs>(nameof(CanSelectChanged), RoutingStrategies.Bubble);
 
     /// <summary>
-    /// Raised when the user right-clicks on the button, via a mouse click or via the keyboard.
+    /// Raised when the <see cref="CanSelect"/> property changes.
     /// </summary>
     public event EventHandler<RoutedEventArgs> CanSelectChanged
     {
@@ -631,7 +633,6 @@ public class SplitButton : ThemedContentControl, IClickSelectableControl
         }
     }
 
-    #region SetIsSelectedWithSource
     /// <summary>
     /// Set the <see cref="IsSelected"/> value of this control, while also defining how the selection was changed.
     /// </summary>
@@ -654,7 +655,6 @@ public class SplitButton : ThemedContentControl, IClickSelectableControl
             }
         }
     }
-    #endregion
 
     /// <summary>The backing direct property for <see cref="IsSelected"/>. See the related property for details.</summary>
     public static readonly DirectProperty<SplitButton, bool> IsSelectedProperty
@@ -697,10 +697,7 @@ public class SplitButton : ThemedContentControl, IClickSelectableControl
         {
             if (IsSelected)
             {
-                sel = false;
-
-                ItemSelectionChangedEventArgs re = new ItemSelectionChangedEventArgs(IsSelectedChangedEvent, true, false, SelectionChangeTrigger.DisableSelecting, e.Sender);
-                RaiseEvent(re);
+                SetIsSelectedWithSource(false, SelectionChangeTrigger.DisableSelecting, this);
             }
         }
 

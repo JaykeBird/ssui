@@ -106,6 +106,7 @@
         <Style Selector="^:disabled /template/ utils|ForeBorder#btn_Border" >
             <Setter Property="Background" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DisabledBrush}" />
             <Setter Property="BorderBrush" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BorderDisabledBrush}" />
+            <Setter Property="Foreground" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DisabledForeground}" />
         </Style>
 
         <Style Selector="^[TransparentBack=true]:disabled /template/ utils|ForeBorder#btn_Border" >
@@ -151,6 +152,7 @@
                             SelectedBrush="{TemplateBinding SelectedBrush}"
                             HighlightForeground="{TemplateBinding HighlightForeground}"
                             SelectedForeground="{TemplateBinding SelectedForeground}"
+                            DisabledForeground="{TemplateBinding DisabledForeground}"
                             Background="{TemplateBinding Background}"
                             Foreground="{TemplateBinding Foreground}"
                             IsSelected="{TemplateBinding IsSelected}"
@@ -174,6 +176,7 @@
                              SelectedBrush="{TemplateBinding SelectedBrush}"
                              HighlightForeground="{TemplateBinding HighlightForeground}"
                              SelectedForeground="{TemplateBinding SelectedForeground}"
+                             DisabledForeground="{TemplateBinding DisabledForeground}"
                              Background="{TemplateBinding Background}"
                              Foreground="{TemplateBinding Foreground}"
                              IsSelected="{TemplateBinding IsSelected}"
