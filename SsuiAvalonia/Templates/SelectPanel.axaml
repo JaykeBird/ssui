@@ -14,8 +14,13 @@
             <flat:SelectPanel Margin="10" MultiSelect="True" HighlightBrush="Orange" ClickBrush="Green" >
                 <!-- <flat:FlatButton TransparentBack="True" Content="Lemon" HorizontalContentAlignment="Left" SelectOnClick="True" />
                 <flat:FlatButton TransparentBack="True" Content="Lime" HorizontalContentAlignment="Left" SelectOnClick="True" />-->
-                <flat:SelectableItem Text="Lemon" />
-                <flat:SelectableItem Text="Lime" />
+                <flat:SelectableItem Text="Soda Flavors" AllowTextEditing="True" SelectOnClick="False" />
+                <flat:SelectableItem Text="Lemon" Indent="10" />
+                <flat:SelectableItem Text="Lime" Indent="10" />
+                <flat:SelectableItem Text="Cola" Indent="10" />
+                <flat:SelectableItem Text="Orange" Indent="10" />
+                <flat:SelectableItem Text="Checkbox" ShowCheckbox="True" />
+                <flat:SelectableItem Text="Checkbox 2" ShowCheckbox="True" />
             </flat:SelectPanel>
         </Border>
     </Design.PreviewWith>
@@ -25,6 +30,7 @@
         <Setter Property="Background" Value="White" />
         <Setter Property="BorderBrush" Value="Black" />
         <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
         <!--<Setter Property="Focusable" Value="True" />-->
         <Setter Property="Template">
             <ControlTemplate TargetType="{x:Type flat:SelectPanel}">
@@ -59,11 +65,12 @@
                                   VerticalAlignment="Stretch" >
                     <Grid ColumnDefinitions="Auto,Auto,Auto,100*,Auto" VerticalAlignment="Stretch" >
                         <Border BorderThickness="0" Grid.Column="1" x:Name="indent" Width="{TemplateBinding Indent}" Height="5" />
-                        <Image x:Name="image" Grid.Column="2" Margin="4"/>
-                        <flat:CheckBox Grid.Column="1" Margin="2,0" x:Name="chkSel" Focusable="False"
+                        <Image x:Name="image" Grid.Column="2" Margin="4" VerticalAlignment="Center" Height="NaN"
+                               IsVisible="{TemplateBinding ShowImage}" Width="{TemplateBinding ImageWidth}" />
+                        <flat:CheckBox Grid.Column="1" Margin="2,0" Padding="0" x:Name="chkSel" Focusable="False"
                                        IsVisible="{TemplateBinding ShowCheckbox}" CheckState="{TemplateBinding CheckboxState}" />
                         <flat:ClickSelectTextBox x:Name="txtText" Grid.Column="3" HorizontalAlignment="Stretch" Margin="1,0,0,0" VerticalAlignment="Center"
-                                                 IsVisible="False" SelectOnFocus="{TemplateBinding SelectOnFocusTextEdit}" 
+                                                 IsVisible="False" SelectOnFocus="{TemplateBinding SelectOnFocusTextEdit}" MinHeight="24" 
                                                  Padding="2,0,0,0" VerticalContentAlignment="Center" HorizontalContentAlignment="Left" />
                         <flat:LinkTextBlock x:Name="lblText" Grid.Column="3" HorizontalAlignment="Left" Margin="4,0,0,0" VerticalAlignment="Center" 
                                             TextBrush="{TemplateBinding Foreground}" HighlightBrush="{TemplateBinding HighlightForeground}"

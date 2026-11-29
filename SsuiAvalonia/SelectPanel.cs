@@ -723,7 +723,7 @@ public class SelectPanel : ThemedTemplatedControl, IAddChild
 
     /// <summary>The backing styled property for <see cref="VerticalScrollBarVisibility"/>. See the related property for details.</summary>
     public static readonly StyledProperty<ScrollBarVisibility> VerticalScrollBarVisibilityProperty
-        = AvaloniaProperty.Register<SelectPanel, ScrollBarVisibility>(nameof(VerticalScrollBarVisibility), ScrollBarVisibility.Disabled);
+        = AvaloniaProperty.Register<SelectPanel, ScrollBarVisibility>(nameof(VerticalScrollBarVisibility), ScrollBarVisibility.Auto);
 
     #endregion
 
