@@ -35,15 +35,15 @@ public class LinkTextBlock : TextBlock
     }
 
     /// <summary>The backing styled property for <see cref="TextBrush"/>. See the related property for details.</summary>
-    public static readonly StyledProperty<Brush> TextBrushProperty = AvaloniaProperty.Register<LinkTextBlock, Brush>(
+    public static readonly StyledProperty<IBrush?> TextBrushProperty = AvaloniaProperty.Register<LinkTextBlock, IBrush?>(
         nameof(TextBrush), Color.FromRgb(0, 102, 204).ToBrush());
 
     /// <summary>The backing styled property for <see cref="HighlightBrush"/>. See the related property for details.</summary>
-    public static readonly StyledProperty<Brush> HighlightBrushProperty = AvaloniaProperty.Register<LinkTextBlock, Brush>(
+    public static readonly StyledProperty<IBrush?> HighlightBrushProperty = AvaloniaProperty.Register<LinkTextBlock, IBrush?>(
         nameof(HighlightBrush), Color.FromRgb(51, 153, 255).ToBrush());
 
     /// <summary>The backing styled property for <see cref="DisabledBrush"/>. See the related property for details.</summary>
-    public static readonly StyledProperty<Brush> DisabledBrushProperty = AvaloniaProperty.Register<LinkTextBlock, Brush>(
+    public static readonly StyledProperty<IBrush?> DisabledBrushProperty = AvaloniaProperty.Register<LinkTextBlock, IBrush?>(
         nameof(DisabledBrush), Color.FromRgb(120, 120, 120).ToBrush());
 
     /// <summary>The backing styled property for <see cref="AutoSetLinkFromText"/>. See the related property for details.</summary>
@@ -93,9 +93,9 @@ public class LinkTextBlock : TextBlock
     /// Get or set the standard foreground brush for the text. This overwrites the Foreground property.
     /// </summary>
     [Category("Brushes"), Description("Set brush for text. This overwrites the Foreground property.")]
-    public Brush TextBrush
+    public IBrush? TextBrush
     {
-        get => (Brush)GetValue(TextBrushProperty);
+        get => GetValue(TextBrushProperty);
         set => SetValue(TextBrushProperty, value);
     }
 
@@ -103,9 +103,9 @@ public class LinkTextBlock : TextBlock
     /// Get or set the brush for when the control has mouseover or keyboard focus.
     /// </summary>
     [Category("Brushes"), Description("Set brush for when control has mouseover or keyboard focus.")]
-    public Brush HighlightBrush
+    public IBrush? HighlightBrush
     {
-        get => (Brush)GetValue(HighlightBrushProperty);
+        get => GetValue(HighlightBrushProperty);
         set => SetValue(HighlightBrushProperty, value);
     }
 
@@ -113,9 +113,9 @@ public class LinkTextBlock : TextBlock
     /// Get or set the brush for when the control is disabled.
     /// </summary>
     [Category("Brushes"), Description("Set brush for when the control is disabled.")]
-    public Brush DisabledBrush
+    public IBrush? DisabledBrush
     {
-        get => (Brush)GetValue(DisabledBrushProperty);
+        get => GetValue(DisabledBrushProperty);
         set => SetValue(DisabledBrushProperty, value);
     }
 
@@ -134,7 +134,7 @@ public class LinkTextBlock : TextBlock
     [Category("Common"), Description("Set whether to open a link when the control is clicked. Link is set by Text property.")]
     public bool AutoSetLinkFromText
     {
-        get => (bool)GetValue(AutoSetLinkFromTextProperty);
+        get => GetValue(AutoSetLinkFromTextProperty);
         set => SetValue(AutoSetLinkFromTextProperty, value);
     }
 
@@ -144,7 +144,7 @@ public class LinkTextBlock : TextBlock
     [Category("Appearance"), Description("Set if the text should be underlined when highlighted.")]
     public bool UnderlineOnHighlight
     {
-        get => (bool)GetValue(UnderlineOnHighlightProperty);
+        get => GetValue(UnderlineOnHighlightProperty);
         set => SetValue(UnderlineOnHighlightProperty, value);
     }
 
