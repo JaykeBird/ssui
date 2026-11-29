@@ -301,10 +301,20 @@ public class SelectPanel : ThemedTemplatedControl, IAddChild
 
     void AddItemInternal(IClickSelectableControl item)
     {
-        item.SelectedBrush = SelectedBrush;
-        item.HighlightBrush = HighlightBrush;
-        item.ClickBrush = ClickBrush;
         item.IsSelectedChanged += Item_SelectionChanged;
+
+        if (item is AvaloniaObject ao)
+        {
+            ao.Bind(SsuiThemeProperty, new ReflectionBinding(nameof(ItemsTheme)) { Source = this });
+        }
+        else
+        {
+            item.SsuiTheme = ItemsTheme;
+        }
+
+        //item.SelectedBrush = SelectedBrush;
+        //item.HighlightBrush = HighlightBrush;
+        //item.ClickBrush = ClickBrush;
         // item.ApplyColorScheme(ColorScheme);
     }
 
@@ -578,20 +588,9 @@ public class SelectPanel : ThemedTemplatedControl, IAddChild
             }
         }
 
-        UpdateChildrenAppearance();
+        ItemsTheme = new SsuiTheme(cs);
 
         runApply = true;
-    }
-
-    private void UpdateChildrenAppearance()
-    {
-        foreach (IClickSelectableControl item in ItemsSource)
-        {
-            item.SelectedBrush = SelectedBrush;
-            item.HighlightBrush = HighlightBrush;
-            item.ClickBrush = ClickBrush;
-            item.ApplyColorScheme(ColorScheme);
-        }
     }
 
     /// <summary>
@@ -649,7 +648,7 @@ public class SelectPanel : ThemedTemplatedControl, IAddChild
         ApplyThemeBinding(BorderDisabledBrushProperty, SsuiTheme.DisabledBorderBrushProperty, mainTheme);
         ApplyThemeBinding(CornerRadiusProperty, SsuiTheme.CornerRadiusProperty, mainTheme);
 
-        // these brushes are applied directly from ItemsTheme
+        // these brushes are applied directly to ItemsTheme
         // however, we'll directly set these properties so that people can see what they are
 
         _internalThemeAction = true;
@@ -684,24 +683,24 @@ public class SelectPanel : ThemedTemplatedControl, IAddChild
 
     private void OnItemsThemeChange(AvaloniaPropertyChangedEventArgs e)
     {
-        foreach (IClickSelectableControl item in ItemsSource)
-        {
-            if (item is Control dobj)
-            {
-                // most (if not all) IClickSelectableControl objects will be at least FrameworkElements, if not Controls
-                // so we can pretty reliably set this property here. we will need to inform in the documentation that
-                // implementers of this property will need to AddOwner this property so that it'll actually work
+        //foreach (IClickSelectableControl item in ItemsSource)
+        //{
+        //    if (item is Control dobj)
+        //    {
+        //        // most (if not all) IClickSelectableControl objects will be at least FrameworkElements, if not Controls
+        //        // so we can pretty reliably set this property here. we will need to inform in the documentation that
+        //        // implementers of this property will need to AddOwner this property so that it'll actually work
 
-                // we want to do binding in case the ItemsTheme is itself bound to a single or central SsuiTheme somewhere
-                // that way, the end user or developer can just change that SsuiTheme and it'll propogate down to here
-                dobj.Bind(SsuiThemeProperty, new Avalonia.Data.Binding(nameof(ItemsTheme)) { Source = this });
-            }
-            else
-            {
-                // on the rare off-chance it's not a framework element, then we'll just do plain-old property assignment
-                item.SsuiTheme = ItemsTheme;
-            }
-        }
+        //        // we want to do binding in case the ItemsTheme is itself bound to a single or central SsuiTheme somewhere
+        //        // that way, the end user or developer can just change that SsuiTheme and it'll propogate down to here
+        //        dobj.Bind(SsuiThemeProperty, new Avalonia.Data.Binding(nameof(ItemsTheme)) { Source = this });
+        //    }
+        //    else
+        //    {
+        //        // on the rare off-chance it's not a framework element, then we'll just do plain-old property assignment
+        //        item.SsuiTheme = ItemsTheme;
+        //    }
+        //}
     }
 
     #endregion
