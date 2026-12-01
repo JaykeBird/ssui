@@ -160,6 +160,8 @@ public class FlatButton : ThemedContentControl, IClickSelectableControl, IComman
     /// <inheritdoc/>
     protected override void OnApplySsuiTheme(SsuiTheme ssuiTheme, bool useLightBorder = false, bool useAccentTheme = false)
     {
+        base.OnApplySsuiTheme(ssuiTheme, useLightBorder, useAccentTheme);
+
         if (useAccentTheme && ssuiTheme is SsuiAppTheme sat && sat.AccentTheme != null)
         {
             ApplyTheme(sat.AccentTheme);
