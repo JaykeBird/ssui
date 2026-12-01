@@ -1,6 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:flat="clr-namespace:SolidShineUi" 
+                    xmlns:flat="clr-namespace:SolidShineUi"
+                    xmlns:solidshineui="using:SolidShineUi" 
                     xmlns:utils="clr-namespace:SolidShineUi.Utils" >
 
     <ResourceDictionary.MergedDictionaries>
@@ -19,8 +20,18 @@
                 <flat:SelectableItem Text="Lime" Indent="10" />
                 <flat:SelectableItem Text="Cola" Indent="10" />
                 <flat:SelectableItem Text="Orange" Indent="10" />
-                <flat:SelectableItem Text="Checkbox" ShowCheckbox="True" />
-                <flat:SelectableItem Text="Checkbox 2" ShowCheckbox="True" />
+                <flat:SelectableItem Text="Checkbox" ShowCheckbox="True" Height="40" />
+                <flat:SelectableItem Text="Checkbox 2" ShowCheckbox="True" ShowImage="True" ImageWidth="16" >
+                    <solidshineui:SelectableItem.ImageSource>
+                        <DrawingImage>
+                          <GeometryDrawing Brush="LightGreen" Geometry="M 32,0 A 32,32 0 1 1 32,64 A 32,32 0 1 1 32,0 Z">
+                            <GeometryDrawing.Pen>
+                              <Pen Brush="DarkGreen" Thickness="2" />
+                            </GeometryDrawing.Pen>
+                          </GeometryDrawing>
+                        </DrawingImage>
+                    </solidshineui:SelectableItem.ImageSource>
+                </flat:SelectableItem>
             </flat:SelectPanel>
         </Border>
     </Design.PreviewWith>
@@ -66,16 +77,18 @@
                     <Grid ColumnDefinitions="Auto,Auto,Auto,100*,Auto" VerticalAlignment="Stretch" >
                         <Border BorderThickness="0" Grid.Column="1" x:Name="indent" Width="{TemplateBinding Indent}" Height="5" />
                         <Image x:Name="image" Grid.Column="2" Margin="4" VerticalAlignment="Center" Height="NaN"
-                               IsVisible="{TemplateBinding ShowImage}" Width="{TemplateBinding ImageWidth}" />
+                               IsVisible="{TemplateBinding ShowImage}" Width="{TemplateBinding ImageWidth}" Source="{TemplateBinding ImageSource}" />
                         <flat:CheckBox Grid.Column="1" Margin="2,0" Padding="0" x:Name="chkSel" Focusable="False"
                                        IsVisible="{TemplateBinding ShowCheckbox}" CheckState="{TemplateBinding CheckboxState}" />
                         <flat:ClickSelectTextBox x:Name="txtText" Grid.Column="3" HorizontalAlignment="Stretch" Margin="1,0,0,0" VerticalAlignment="Center"
                                                  IsVisible="False" SelectOnFocus="{TemplateBinding SelectOnFocusTextEdit}" MinHeight="24" 
                                                  Padding="2,0,0,0" VerticalContentAlignment="Center" HorizontalContentAlignment="Left" />
-                        <flat:LinkTextBlock x:Name="lblText" Grid.Column="3" HorizontalAlignment="Left" Margin="4,0,0,0" VerticalAlignment="Center" 
+                        <Border Grid.Column="3" VerticalAlignment="Center" >
+                            <flat:LinkTextBlock x:Name="lblText" HorizontalAlignment="Left" Margin="4,0,0,0" VerticalAlignment="Center" 
                                             TextBrush="{TemplateBinding Foreground}" HighlightBrush="{TemplateBinding HighlightForeground}"
                                             TextTrimming="CharacterEllipsis" Text="{TemplateBinding Text}" 
                                             UnderlineOnHighlight="{TemplateBinding AllowTextEditing}" Focusable="{TemplateBinding AllowTextEditing}" />
+                        </Border>
                         <TextBlock x:Name="lblRightText" Grid.Column="4" HorizontalAlignment="Right" Margin="0,0,0,0" VerticalAlignment="Center"
                                     Text="{TemplateBinding RightText}" MinWidth="{TemplateBinding RightTextMinWidth}" />
                     </Grid>
