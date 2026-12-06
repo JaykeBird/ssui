@@ -453,7 +453,7 @@ public class CheckBox : ThemedContentControl
 
     #endregion
 
-    #region Border / Content
+    #region Border / Appearance Properties
 
     /// <summary>
     /// Get or set the thickness of the border of the check box, while the check box's IsChecked property is true.
@@ -487,17 +487,9 @@ public class CheckBox : ThemedContentControl
     public static readonly StyledProperty<PlacementDirection> BoxPlacementProperty
         = AvaloniaProperty.Register<CheckBox, PlacementDirection>(nameof(BoxPlacement), PlacementDirection.Left);
 
-
     #endregion
 
     #region Click / Selection Handling
-
-    #region Base Variables
-
-    private bool _isPressed = false;
-    private bool _isRightPressed = false;
-
-    #endregion
 
     #region Click Events
 
@@ -533,7 +525,10 @@ public class CheckBox : ThemedContentControl
 
     #endregion
 
-    #region Click Properties
+    #region ClickMode / Pressed Properties
+
+    private bool _isPressed = false;
+    private bool _isRightPressed = false;
 
     /// <summary>
     /// The backing styled property for <see cref="ClickMode"/>. See the related property for details.
