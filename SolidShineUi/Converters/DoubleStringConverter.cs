@@ -2,7 +2,6 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Data;
-using System.Windows.Media;
 
 namespace SolidShineUi.Converters
 {
@@ -10,6 +9,7 @@ namespace SolidShineUi.Converters
     /// Converts a double into a string for display in XAML, with rounding possible by setting the parameter to the decimal places to round to.
     /// </summary>
     [ValueConversion(typeof(double), typeof(string))]
+    [ValueConversion(typeof(IConvertible), typeof(string))]
     public class DoubleStringConverter : IValueConverter
     {
 
@@ -40,9 +40,34 @@ namespace SolidShineUi.Converters
                     return d.ToString(culture);
                 }
             }
+            else if (value is IConvertible ic)
+            {
+                try
+                {
+                    double dd = System.Convert.ToDouble(ic, culture);
+                    if (parameter is int decimals) // let's round the output
+                    {
+                        try
+                        {
+                            return Math.Round(dd, decimals).ToString(culture);
+                        }
+                        catch (ArgumentOutOfRangeException) // the decimal parameter inputted is either below 0 or above 15
+                        {
+                            return dd.ToString(culture);
+                        }
+                    }
+                    else
+                    {
+                        return dd.ToString(culture);
+                    }
+                }
+                catch (FormatException) { return DependencyProperty.UnsetValue; }
+                catch (InvalidCastException) { return DependencyProperty.UnsetValue; }
+                catch (OverflowException) { return DependencyProperty.UnsetValue; }
+            }
             else
             {
-                return (0.0).ToString(culture);
+                return DependencyProperty.UnsetValue;
             }
         }
 

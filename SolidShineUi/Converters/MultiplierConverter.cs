@@ -51,6 +51,10 @@ namespace SolidShineUi.Converters
             {
                 return DependencyProperty.UnsetValue;
             }
+            catch (OverflowException)
+            {
+                return DependencyProperty.UnsetValue;
+            }
 
             return dblVal * dblParam;
         }
@@ -86,6 +90,10 @@ namespace SolidShineUi.Converters
                 return DependencyProperty.UnsetValue;
             }
             catch (InvalidCastException)
+            {
+                return DependencyProperty.UnsetValue;
+            }
+            catch (OverflowException)
             {
                 return DependencyProperty.UnsetValue;
             }

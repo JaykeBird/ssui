@@ -21,10 +21,12 @@ namespace SolidShineUi.Converters
         /// <summary>
         /// Modify a <see cref="CornerRadius"/> to only apply to a few corners, as based upon the values in <paramref name="parameter"/>.
         /// </summary>
-        /// <param name="value">The <see cref="CornerRadius"/> object to read from (or a <see cref="double"/> for a uniform value)</param>
+        /// <param name="value">
+        /// The <see cref="CornerRadius"/> object to read from (or a <see cref="double"/> or a double-parseable <see cref="IConvertible"/> for a uniform value)
+        /// </param>
         /// <param name="targetType">Not used, returned type will always be a <see cref="CornerRadius"/></param>
         /// <param name="parameter">The corners to carry over to the final output; one or more of strings <c>"TL,TR,BL,BR"</c>, or a <see cref="byte"/></param>
-        /// <param name="culture">Not used</param>
+        /// <param name="culture">Used for converting an <see cref="IConvertible"/> object to a double</param>
         /// <returns>A <see cref="CornerRadius"/> that only has a portion of its values set </returns>
         public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
@@ -36,11 +38,22 @@ namespace SolidShineUi.Converters
             {
                 baseVal = new CornerRadius(d);
             }
+            else if (value is IConvertible ic)
+            {
+                try
+                {
+                    baseVal = new CornerRadius(ic.ToDouble(culture));
+                }
+                catch (InvalidCastException e)
+                {
+                    return new BindingNotification(e, BindingErrorType.Error, new CornerRadius());
+                }
+            }
             else if (value is CornerRadius cr)
             {
                 baseVal = cr;
             }
-            else { return new CornerRadius(); }
+            else { return new BindingNotification(new FormatException("Value is not a CornerRadius or double"), BindingErrorType.Error, new CornerRadius()); }
 
             // then discern the parameter
             if (parameter is string s)

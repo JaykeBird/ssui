@@ -256,6 +256,16 @@ namespace SolidShineUi.Converters
             {
                 return FontWeight.FromOpenTypeWeight(i);
             }
+            else if (value is IConvertible ic)
+            {
+                try
+                {
+                    return FontWeight.FromOpenTypeWeight(System.Convert.ToInt32(ic, culture));
+                }
+                catch (FormatException) { return DependencyProperty.UnsetValue; }
+                catch (InvalidCastException) { return DependencyProperty.UnsetValue; }
+                catch (OverflowException) { return DependencyProperty.UnsetValue; }
+            }
             else return DependencyProperty.UnsetValue;
         }
 
