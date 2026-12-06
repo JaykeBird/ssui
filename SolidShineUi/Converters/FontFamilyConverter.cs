@@ -15,7 +15,7 @@ namespace SolidShineUi.Converters
         /// Convert a string into a FontFamily with that name.
         /// </summary>
         /// <remarks>
-        /// If the value is not of type <see cref="string"/>, then a <see cref="BindingNotification"/> in an error state is returned.
+        /// If the value is not of type <see cref="string"/>, then <see cref="DependencyProperty.UnsetValue"/> is returned.
         /// </remarks>
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
@@ -30,9 +30,9 @@ namespace SolidShineUi.Converters
         /// Convert a FontFamily into a string.
         /// </summary>
         /// <remarks>
-        /// If the value is not of type <see cref="FontFamily"/>, then a <see cref="BindingNotification"/> in an error state is returned.
+        /// If the value is not of type <see cref="FontFamily"/>, then <see cref="DependencyProperty.UnsetValue"/> is returned.
         /// </remarks>
-        public object ConvertBack(object value, Type targetType, object? parameter, CultureInfo culture)
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
             if (value is FontFamily f)
             {
