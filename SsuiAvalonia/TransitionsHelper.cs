@@ -56,7 +56,16 @@ public static class TransitionsHelper
                 newItems.Add(newTransition);
             }
         }
+#if NET8_0_OR_GREATER
         return [.. newItems];
+#else
+        Transitions tl = new();
+        foreach (var item in newItems)
+        {
+            tl.Add(item);
+        }
+        return tl;
+#endif
     }
 
     /// <summary>

@@ -202,7 +202,11 @@ public partial class FontSelectDialog : ThemedUserControl
         SetAndRaise(SelectedFontStyleProperty, ref fontStyleValue, newValue);
     }
 
+#if NET8_0_OR_GREATER
     private TextDecorationCollection _selectedTextDecorations = [];
+#else
+    private TextDecorationCollection _selectedTextDecorations = new();
+#endif
 
     /// <summary>
     /// Get or set the selected text decorations in the dialog.
@@ -211,7 +215,7 @@ public partial class FontSelectDialog : ThemedUserControl
 
     /// <summary>The backing direct property for <see cref="SelectedTextDecorations"/>. See the related property for details.</summary>
     public static readonly DirectProperty<FontSelectDialog, TextDecorationCollection> SelectedTextDecorationsProperty
-        = AvaloniaProperty.RegisterDirect<FontSelectDialog, TextDecorationCollection>(nameof(SelectedTextDecorations), (s) => s.SelectedTextDecorations, (s, v) => s.SelectedTextDecorations = v, unsetValue: []);
+        = AvaloniaProperty.RegisterDirect<FontSelectDialog, TextDecorationCollection>(nameof(SelectedTextDecorations), (s) => s.SelectedTextDecorations, (s, v) => s.SelectedTextDecorations = v, unsetValue: new());
 
     void SetTextDecorations(ref TextDecorationCollection textDecorationsValue, TextDecorationCollection newValue)
     {
@@ -233,7 +237,7 @@ public partial class FontSelectDialog : ThemedUserControl
         SetAndRaise(SelectedTextDecorationsProperty, ref textDecorationsValue, newValue);
     }
 
-    #endregion
+#endregion
 
     #region Title
 
@@ -289,7 +293,7 @@ public partial class FontSelectDialog : ThemedUserControl
 
     #endregion
 
-    #endregion
+#endregion
 
     #region Show UI Elements
 
@@ -377,7 +381,12 @@ public partial class FontSelectDialog : ThemedUserControl
         {
             tw.SsuiTheme = this.SsuiTheme;
         }
+
+#if AVALONIA11
+        Bind(SsuiThemeProperty, new Binding(nameof(SsuiTheme)) { Source = tw });
+#else
         Bind(SsuiThemeProperty, CompiledBinding.Create<ThemedWindow, SsuiTheme?>(win => win.SsuiTheme, source: tw));
+#endif
 
         return tw;
     }

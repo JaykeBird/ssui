@@ -1,7 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:flat="clr-namespace:SolidShineUi"
-                    xmlns:solidshineui="using:SolidShineUi" 
                     xmlns:utils="clr-namespace:SolidShineUi.Utils" >
 
     <ResourceDictionary.MergedDictionaries>
@@ -22,7 +21,7 @@
                 <flat:SelectableItem Text="Orange" Indent="10" />
                 <flat:SelectableItem Text="Checkbox" ShowCheckbox="True" Height="40" />
                 <flat:SelectableItem Text="Checkbox 2" ShowCheckbox="True" ShowImage="True" ImageWidth="16" >
-                    <solidshineui:SelectableItem.ImageSource>
+                    <flat:SelectableItem.ImageSource>
                         <DrawingImage>
                           <GeometryDrawing Brush="LightGreen" Geometry="M 32,0 A 32,32 0 1 1 32,64 A 32,32 0 1 1 32,0 Z">
                             <GeometryDrawing.Pen>
@@ -30,7 +29,7 @@
                             </GeometryDrawing.Pen>
                           </GeometryDrawing>
                         </DrawingImage>
-                    </solidshineui:SelectableItem.ImageSource>
+                    </flat:SelectableItem.ImageSource>
                 </flat:SelectableItem>
             </flat:SelectPanel>
         </Border>

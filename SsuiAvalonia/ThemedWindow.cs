@@ -300,7 +300,11 @@ public class ThemedWindow : Window
 
     #region Bindings
 
+#if NET8_0_OR_GREATER
     private Dictionary<string, IDisposable> _themeBindings = [];
+#else
+    private Dictionary<string, IDisposable> _themeBindings = new();
+#endif
 
     /// <summary>
     /// Create and set a binding for a brush property, by binding it to a property in <see cref="SolidShineUi.SsuiTheme"/>.
@@ -385,6 +389,6 @@ public class ThemedWindow : Window
         return ClearThemeBinding(property.Name);
     }
 
-    #endregion
+#endregion
 
 }

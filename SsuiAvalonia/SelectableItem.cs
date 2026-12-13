@@ -893,6 +893,15 @@ public class SelectableItem : ThemedTemplatedControl, IClickSelectableControl
         IsPressed = false;
     }
 
+#if AVALONIA11
+    /// <inheritdoc/>
+    protected override void OnLostFocus(RoutedEventArgs e)
+    {
+        base.OnLostFocus(e);
+
+        IsPressed = false;
+    }
+#else
     /// <inheritdoc/>
     protected override void OnLostFocus(FocusChangedEventArgs e)
     {
@@ -900,6 +909,7 @@ public class SelectableItem : ThemedTemplatedControl, IClickSelectableControl
 
         IsPressed = false;
     }
+#endif
 
 
     /// <inheritdoc/>

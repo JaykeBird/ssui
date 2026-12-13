@@ -299,7 +299,9 @@ public partial class MessageDialog : ThemedUserControl
         tw.Height = this.Height;
 
         tw.CanResize = false;
+#if !AVALONIA11
         tw.CanMinimize = false;
+#endif
         tw.ShowInTaskbar = false;
         tw.Topmost = true;
 
@@ -309,12 +311,17 @@ public partial class MessageDialog : ThemedUserControl
         {
             tw.SsuiTheme = this.SsuiTheme;
         }
+
+#if AVALONIA11
+        Bind(SsuiThemeProperty, new Binding(nameof(SsuiTheme)) { Source = tw });
+#else
         Bind(SsuiThemeProperty, CompiledBinding.Create<ThemedWindow, SsuiTheme?>(win => win.SsuiTheme, source: tw));
+#endif
 
         return tw;
     }
 
-    #endregion
+#endregion
 
     #region ShowDialogAsync
 

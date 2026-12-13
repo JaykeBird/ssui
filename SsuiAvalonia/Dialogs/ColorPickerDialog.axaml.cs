@@ -262,12 +262,17 @@ public partial class ColorPickerDialog : ThemedUserControl
         {
             tw.SsuiTheme = this.SsuiTheme;
         }
+
+#if AVALONIA11
+        Bind(SsuiThemeProperty, new Binding(nameof(SsuiTheme)) { Source = tw });
+#else
         Bind(SsuiThemeProperty, CompiledBinding.Create<ThemedWindow, SsuiTheme?>(win => win.SsuiTheme, source: tw));
+#endif
 
         return tw;
     }
 
-    #endregion
+#endregion
 
     #region Color Tabs
 
@@ -581,6 +586,7 @@ public partial class ColorPickerDialog : ThemedUserControl
         {
             Title = "Open Palette",
             AllowMultiple = false,
+#if NET8_0_OR_GREATER
             FileTypeFilter =
             [
                 new FilePickerFileType("All Compatible Files") { Patterns = ["*.pal", "*.aco", "*.hex", "*.txt", "*.gpl"] },
@@ -591,18 +597,18 @@ public partial class ColorPickerDialog : ThemedUserControl
                 new FilePickerFileType("PowerToys Exported Color List") { Patterns = ["*.txt"] },
                 new FilePickerFileType("GIMP Palette") { Patterns = ["*.gpl"] },
             ]
-
-            // in case I need this for pre-.NET 8
-            //FileTypeFilter = new List<FilePickerFileType>()
-            //{
-            //    new FilePickerFileType("All Compatible Files") { Patterns = new List<string>() { "*.pal", "*.aco", "*.hex", "*.txt", "*.gpl" } },
-            //    new FilePickerFileType("JASC/RIFF Palette") { Patterns = new List<string>() { "*.pal" } },
-            //    new FilePickerFileType("Photoshop Palette Files") { Patterns = new List<string>() { "*.aco" } },
-            //    new FilePickerFileType("Basic Hex/RGB Color List") { Patterns = new List<string>() { "*.hex", "*.txt" } },
-            //    new FilePickerFileType("Paint.NET Palette") { Patterns = new List<string>() { "*.txt" } },
-            //    new FilePickerFileType("PowerToys Exported Color List") { Patterns = new List<string>() { "*.txt" } },
-            //    new FilePickerFileType("GIMP Palette") { Patterns = new List<string>() { "*.gpl" } },
-            //}
+#else
+            FileTypeFilter = new List<FilePickerFileType>()
+            {
+                new FilePickerFileType("All Compatible Files") { Patterns = new List<string>() { "*.pal", "*.aco", "*.hex", "*.txt", "*.gpl" } },
+                new FilePickerFileType("JASC/RIFF Palette") { Patterns = new List<string>() { "*.pal" } },
+                new FilePickerFileType("Photoshop Palette Files") { Patterns = new List<string>() { "*.aco" } },
+                new FilePickerFileType("Basic Hex/RGB Color List") { Patterns = new List<string>() { "*.hex", "*.txt" } },
+                new FilePickerFileType("Paint.NET Palette") { Patterns = new List<string>() { "*.txt" } },
+                new FilePickerFileType("PowerToys Exported Color List") { Patterns = new List<string>() { "*.txt" } },
+                new FilePickerFileType("GIMP Palette") { Patterns = new List<string>() { "*.gpl" } },
+            }
+#endif
         });
 
         if (files.Count > 0)
@@ -741,9 +747,9 @@ public partial class ColorPickerDialog : ThemedUserControl
         UpdateSelectedColor(colorList.Items.SelectedItems.OfType<ColorListItem>().First().Color);
     }
 
-    #endregion
+#endregion
 
-    #endregion
+#endregion
 
     #region Dialog Actions
 

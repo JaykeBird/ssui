@@ -756,6 +756,15 @@ public class FlatButton : ThemedContentControl, IClickSelectableControl, IComman
         IsPressed = false;
     }
 
+#if AVALONIA11
+    /// <inheritdoc/>
+    protected override void OnLostFocus(RoutedEventArgs e)
+    {
+        base.OnLostFocus(e);
+
+        IsPressed = false;
+    }
+#else
     /// <inheritdoc/>
     protected override void OnLostFocus(FocusChangedEventArgs e)
     {
@@ -763,6 +772,7 @@ public class FlatButton : ThemedContentControl, IClickSelectableControl, IComman
 
         IsPressed = false;
     }
+#endif
 
 
 

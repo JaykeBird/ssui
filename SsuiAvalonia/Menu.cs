@@ -4,7 +4,6 @@ using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
-using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Interactivity;
 using Avalonia.Media;
@@ -546,7 +545,11 @@ public class Menu : Avalonia.Controls.Menu
 
     #region Bindings
 
+#if NET8_0_OR_GREATER
     private Dictionary<string, IDisposable> _themeBindings = [];
+#else
+    private Dictionary<string, IDisposable> _themeBindings = new();
+#endif
 
     /// <summary>
     /// Create and set a binding for a brush property, by binding it to a property in <see cref="SolidShineUi.SsuiTheme"/>.

@@ -725,6 +725,15 @@ public class CheckBox : ThemedContentControl
         IsPressed = false;
     }
 
+#if AVALONIA11
+    /// <inheritdoc/>
+    protected override void OnLostFocus(RoutedEventArgs e)
+    {
+        base.OnLostFocus(e);
+
+        IsPressed = false;
+    }
+#else
     /// <inheritdoc/>
     protected override void OnLostFocus(FocusChangedEventArgs e)
     {
@@ -732,6 +741,7 @@ public class CheckBox : ThemedContentControl
 
         IsPressed = false;
     }
+#endif
 
     #endregion
 

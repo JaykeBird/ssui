@@ -229,10 +229,17 @@ public class LinkTextBlock : TextBlock
         Unlight();
     }
 
+#if AVALONIA11
+    void LinkTextBlock_GotKeyboardFocus(object? sender, GotFocusEventArgs e)
+    {
+        Highlight();
+    }
+#else
     void LinkTextBlock_GotKeyboardFocus(object? sender, FocusChangedEventArgs e)
     {
         Highlight();
     }
+#endif
 
     void LinkTextBlock_LostKeyboardFocus(object? sender, RoutedEventArgs e)
     {

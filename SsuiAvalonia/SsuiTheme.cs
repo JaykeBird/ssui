@@ -596,7 +596,28 @@ public class SsuiTheme : Animatable
         return SerializableSsuiTheme.FromSsuiTheme(this);
     }
 
+#if AVALONIA11
+    /// <summary>
+    /// Create a <see cref="Binding"/> for a property in the SsuiTheme.
+    /// </summary>
+    /// <param name="ssuiThemeProperty">the SsuiTheme or SsuiAppTheme property to bind to</param>
+    /// <param name="source">the SsuiTheme object holding the value to bind</param>
+    /// <param name="priority">the binding priority to use; if unsure, keep this as "Style"</param>
+    /// <returns>A <see cref="Binding"/> object that can be used to bind other controls' properties to this property.</returns>
+    /// <exception cref="ArgumentException">thrown if <paramref name="ssuiThemeProperty"/> is not a SsuiTheme property, or a property from a class that inherits from SsuiTheme</exception>
+    public static Binding CreateBinding(AvaloniaProperty ssuiThemeProperty, SsuiTheme source,
+        BindingPriority priority = BindingPriority.Style)
+    {
+        if (ssuiThemeProperty.OwnerType != typeof(SsuiTheme) && !ssuiThemeProperty.OwnerType.IsSubclassOf(typeof(SsuiTheme)))
+        {
+            throw new ArgumentException("This property is not an SsuiTheme property", nameof(ssuiThemeProperty));
+        }
+        return new Binding(ssuiThemeProperty.Name) { Source = source, Priority = priority };
 
+        // in the future, I could create a small cache of Binding objects that the SsuiTheme itself stores and returns, rather than creating a new binding each time
+        // what I don't know, though, is whether each binding expression requires a unique Binding object, or if I can reuse Binding objects
+    }
+#else
     /// <summary>
     /// Create a <see cref="ReflectionBinding"/> for a property in the SsuiTheme.
     /// </summary>
@@ -636,6 +657,7 @@ public class SsuiTheme : Animatable
 
         return CompiledBinding.Create<SsuiTheme, T>(expression: theme => (T)theme[ssuiThemeProperty]!, source: source, priority: priority);
     }
+#endif
 
     /// <summary>
     /// Creates a copy of this SsuiTheme with all property values copied to the new instance.
@@ -679,7 +701,7 @@ public class SsuiTheme : Animatable
         return copy;
     }
 
-    #endregion
+#endregion
 }
 
 /// <summary>

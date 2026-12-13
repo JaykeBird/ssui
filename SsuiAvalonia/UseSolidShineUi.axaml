@@ -1,5 +1,5 @@
 ﻿<Styles xmlns="https://github.com/avaloniaui" x:Class="SolidShineUi.UseSolidShineUi"
-        xmlns:flat="using:SolidShineUi"
+        xmlns:flat="clr-namespace:SolidShineUi"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Design.PreviewWith>
         <Border>

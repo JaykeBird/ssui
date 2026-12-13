@@ -71,7 +71,14 @@ namespace SolidShineUi
         /// <param name="stops">The collection of gradient stops to use for creating the brush</param>
         public static LinearGradientBrush Create(IEnumerable<GradientStop> stops)
         {
-#if AVALONIA
+#if AVALONIA11
+            LinearGradientBrush lgb = new LinearGradientBrush();
+            foreach (GradientStop item in stops)
+            {
+                lgb.GradientStops.Add(item);
+            }
+            return lgb;
+#elif AVALONIA
             return new LinearGradientBrush { GradientStops = [.. stops] };
 #else
             return new LinearGradientBrush(new GradientStopCollection(stops));
@@ -85,7 +92,18 @@ namespace SolidShineUi
         /// <param name="angle">the angle of the gradient</param>
         public static LinearGradientBrush Create(IEnumerable<GradientStop> stops, double angle)
         {
-#if AVALONIA
+#if AVALONIA11
+            LinearGradientBrush lgb = new LinearGradientBrush()
+            {
+                StartPoint = new RelativePoint(0d, 0d, RelativeUnit.Relative),
+                EndPoint = new RelativePoint(EndPointFromAngle(angle), RelativeUnit.Relative)
+            };
+            foreach (GradientStop item in stops)
+            {
+                lgb.GradientStops.Add(item);
+            }
+            return lgb;
+#elif AVALONIA
             return new LinearGradientBrush 
             {
                 GradientStops = [.. stops],
@@ -105,7 +123,18 @@ namespace SolidShineUi
         /// <param name="endPoint">the relative end point of the gradient</param>
         public static LinearGradientBrush Create(IEnumerable<GradientStop> stops, Point startPoint, Point endPoint)
         {
-#if AVALONIA
+#if AVALONIA11
+            LinearGradientBrush lgb = new LinearGradientBrush()
+            {
+                StartPoint = new RelativePoint(startPoint, RelativeUnit.Relative),
+                EndPoint = new RelativePoint(endPoint, RelativeUnit.Relative)
+            };
+            foreach (GradientStop item in stops)
+            {
+                lgb.GradientStops.Add(item);
+            }
+            return lgb;
+#elif AVALONIA
             return new LinearGradientBrush
             {
                 GradientStops = [.. stops],

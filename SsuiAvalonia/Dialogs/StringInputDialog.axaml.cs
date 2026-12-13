@@ -264,7 +264,12 @@ public partial class StringInputDialog : ThemedUserControl
         {
             tw.SsuiTheme = this.SsuiTheme;
         }
+
+#if AVALONIA11
+        Bind(SsuiThemeProperty, new Binding(nameof(SsuiTheme)) { Source = tw });
+#else
         Bind(SsuiThemeProperty, CompiledBinding.Create<ThemedWindow, SsuiTheme?>(win => win.SsuiTheme, source: tw));
+#endif
 
         return tw;
     }

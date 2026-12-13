@@ -305,7 +305,11 @@ public class SelectPanel : ThemedTemplatedControl, IAddChild
 
         if (item is AvaloniaObject ao)
         {
+#if AVALONIA11
+            ao.Bind(SsuiThemeProperty, new Binding(nameof(ItemsTheme)) { Source = this });
+#else
             ao.Bind(SsuiThemeProperty, new ReflectionBinding(nameof(ItemsTheme)) { Source = this });
+#endif
         }
         else
         {
@@ -327,7 +331,7 @@ public class SelectPanel : ThemedTemplatedControl, IAddChild
         }
     }
 
-    #endregion
+#endregion
 
     #region CollectionChanged / CollectionSelectionChanged
 
@@ -448,7 +452,7 @@ public class SelectPanel : ThemedTemplatedControl, IAddChild
 
     #endregion
 
-    #endregion
+#endregion
 
     #region Routed Events
 
@@ -610,6 +614,35 @@ public class SelectPanel : ThemedTemplatedControl, IAddChild
         SsuiTheme? subitemTheme = ssuiTheme;
         SsuiTheme? mainTheme = ssuiTheme;
 
+#if AVALONIA11
+        if (ssuiTheme is SsuiAppTheme sat)
+        {
+            if (useAccentTheme)
+            {
+                mainTheme = sat.AccentTheme;
+            }
+
+            if (sat.UseSubitemThemeWithPanels && sat.SubitemTheme != null)
+            {
+                // subitems should use the subitem theme
+                Bind(ItemsThemeProperty, new Binding(nameof(SsuiAppTheme.SubitemTheme)) { Source = this.SsuiTheme, Priority = BindingPriority.Style });
+                subitemTheme = sat.SubitemTheme;
+            }
+            else if (useAccentTheme && sat.AccentTheme != null)
+            {
+                Bind(ItemsThemeProperty, new Binding(nameof(SsuiAppTheme.AccentTheme)) { Source = this.SsuiTheme, Priority = BindingPriority.Style });
+                subitemTheme = sat.AccentTheme;
+            }
+            else
+            {
+                Bind(ItemsThemeProperty, new Binding(nameof(SsuiTheme)) { Source = this, Priority = BindingPriority.Style });
+            }
+        }
+        else
+        {
+            Bind(ItemsThemeProperty, new Binding(nameof(SsuiTheme)) { Source = this, Priority = BindingPriority.Style });
+        }
+#else
         if (ssuiTheme is SsuiAppTheme sat)
         {
             if (useAccentTheme)
@@ -641,6 +674,7 @@ public class SelectPanel : ThemedTemplatedControl, IAddChild
             Bind(ItemsThemeProperty, CompiledBinding.Create<SelectPanel, SsuiTheme?>(s => s.SsuiTheme,
                     source: this, priority: BindingPriority.Style));
         }
+#endif
 
         // apply brushes using mainTheme
         ApplyThemeBinding(BackgroundProperty, SsuiTheme.PanelBackgroundProperty, mainTheme);
@@ -703,7 +737,7 @@ public class SelectPanel : ThemedTemplatedControl, IAddChild
         //}
     }
 
-    #endregion
+#endregion
 
     #region ScrollBars
 
@@ -804,7 +838,7 @@ public class SelectPanel : ThemedTemplatedControl, IAddChild
 
     #endregion
 
-    #endregion
+#endregion
 
     #region Convenience Methods / Move Items
 

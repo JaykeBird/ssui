@@ -259,7 +259,11 @@ public class ThemedControl : Control
 
     #region Bindings
 
+#if NET8_0_OR_GREATER
     private Dictionary<string, IDisposable> _themeBindings = [];
+#else
+    private Dictionary<string, IDisposable> _themeBindings = new();
+#endif
 
     /// <summary>
     /// Create and set a binding for a brush property, by binding it to a property in <see cref="SolidShineUi.SsuiTheme"/>.
@@ -606,7 +610,11 @@ public class ThemedTemplatedControl : TemplatedControl
 
     #region Bindings
 
+#if NET8_0_OR_GREATER
     private Dictionary<string, IDisposable> _themeBindings = [];
+#else
+    private Dictionary<string, IDisposable> _themeBindings = new();
+#endif
 
     /// <summary>
     /// Create and set a binding for a brush property, by binding it to a property in <see cref="SolidShineUi.SsuiTheme"/>.
@@ -953,7 +961,11 @@ public class ThemedContentControl : ContentControl
 
     #region Bindings
 
+#if NET8_0_OR_GREATER
     private Dictionary<string, IDisposable> _themeBindings = [];
+#else
+    private Dictionary<string, IDisposable> _themeBindings = new();
+#endif
 
     /// <summary>
     /// Create and set a binding for a brush property, by binding it to a property in <see cref="SolidShineUi.SsuiTheme"/>.
@@ -1300,7 +1312,11 @@ public class ThemedUserControl : UserControl
 
     #region Bindings
 
+#if NET8_0_OR_GREATER
     private Dictionary<string, IDisposable> _themeBindings = [];
+#else
+    private Dictionary<string, IDisposable> _themeBindings = new();
+#endif
 
     /// <summary>
     /// Create and set a binding for a brush property, by binding it to a property in <see cref="SolidShineUi.SsuiTheme"/>.

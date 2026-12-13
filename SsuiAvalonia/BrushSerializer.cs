@@ -768,7 +768,11 @@ public static class BrushSerializer
     {
         if (string.IsNullOrEmpty(values)) // quick exit for an empty string
         {
+#if NET8_0_OR_GREATER
             mappingMode = [RelativeUnit.Relative, RelativeUnit.Relative, RelativeUnit.Relative, RelativeUnit.Relative];
+#else
+            mappingMode = new RelativeUnit[] { RelativeUnit.Relative, RelativeUnit.Relative, RelativeUnit.Relative, RelativeUnit.Relative };
+#endif
             spread = GradientSpreadMethod.Pad;
             return;
         }
@@ -787,7 +791,11 @@ public static class BrushSerializer
         // parsing the list
         if (rus.Count == 3)
         {
+#if NET8_0_OR_GREATER
             mappingMode = [rus[0], rus[1], rus[2], rus[2]];
+#else
+            mappingMode = new RelativeUnit[] { rus[0], rus[1], rus[2], rus[2] };
+#endif
         }
         else if (rus.Count == 2)
         {
@@ -797,27 +805,47 @@ public static class BrushSerializer
                 // "aa" (can come from the WPF version present in 2.0 - 2.0.2)
                 if (rus[0] == RelativeUnit.Absolute && rus[1] == RelativeUnit.Absolute)
                 {
+#if NET8_0_OR_GREATER
                     mappingMode = [RelativeUnit.Absolute, RelativeUnit.Absolute, RelativeUnit.Absolute, RelativeUnit.Absolute];
+#else
+                    mappingMode = new RelativeUnit[] { RelativeUnit.Absolute, RelativeUnit.Absolute, RelativeUnit.Absolute, RelativeUnit.Absolute };
+#endif
                 }
                 else // "ab" or "ba"
                 {
                     // let's just fill the rest in with absolute
+#if NET8_0_OR_GREATER
                     mappingMode = [rus[0], rus[1], RelativeUnit.Absolute, RelativeUnit.Absolute];
+#else
+                    mappingMode = new RelativeUnit[] { rus[0], rus[1], RelativeUnit.Absolute, RelativeUnit.Absolute };
+#endif
                 }
             }
             else
             {
                 // "bb"
+#if NET8_0_OR_GREATER
                 mappingMode = [RelativeUnit.Relative, RelativeUnit.Relative, RelativeUnit.Relative, RelativeUnit.Relative];
+#else
+                mappingMode = new RelativeUnit[] { RelativeUnit.Relative, RelativeUnit.Relative, RelativeUnit.Relative, RelativeUnit.Relative };
+#endif
             }
         }
         else if (rus.Count == 1) // only "a" or "b", so let's extend that to 4 items
         {
+#if NET8_0_OR_GREATER
             mappingMode = [rus[0], rus[0], rus[0], rus[0]];
+#else
+            mappingMode = new RelativeUnit[] { rus[0], rus[0], rus[0], rus[0] };
+#endif
         }
         else if (rus.Count == 0) // no "a" or "b" present, so we'll use "b" as the default
         {
+#if NET8_0_OR_GREATER
             mappingMode = [RelativeUnit.Relative, RelativeUnit.Relative, RelativeUnit.Relative, RelativeUnit.Relative];
+#else
+            mappingMode = new RelativeUnit[] { RelativeUnit.Relative, RelativeUnit.Relative, RelativeUnit.Relative, RelativeUnit.Relative };
+#endif
         }
         else // this list should have 4 or more entries
         {

@@ -304,12 +304,21 @@ public class SelectableUserControl : ThemedUserControl, ICommandSource, IClickSe
 
         // set up bindings to BaseBackground and BaseForeground
         // I can do this in Avalonia and not WPF because Avalonia lets me set the binding priority level
-        Bind(BackgroundProperty, new ReflectionBinding(nameof(BaseBackground)) 
+#if AVALONIA11
+        Bind(BackgroundProperty, new Binding(nameof(BaseBackground)) 
             { RelativeSource = new RelativeSource(RelativeSourceMode.Self), Priority = BindingPriority.Style });
+        Bind(ForegroundProperty, new Binding(nameof(BaseForeground))
+            { RelativeSource = new RelativeSource(RelativeSourceMode.Self), Priority = BindingPriority.Style });
+        Bind(BorderBrushProperty, new Binding(nameof(BaseBorderBrush))
+            { RelativeSource = new RelativeSource(RelativeSourceMode.Self), Priority = BindingPriority.Style });
+#else
+        Bind(BackgroundProperty, new ReflectionBinding(nameof(BaseBackground))
+        { RelativeSource = new RelativeSource(RelativeSourceMode.Self), Priority = BindingPriority.Style });
         Bind(ForegroundProperty, new ReflectionBinding(nameof(BaseForeground))
-            { RelativeSource = new RelativeSource(RelativeSourceMode.Self), Priority = BindingPriority.Style });
+        { RelativeSource = new RelativeSource(RelativeSourceMode.Self), Priority = BindingPriority.Style });
         Bind(BorderBrushProperty, new ReflectionBinding(nameof(BaseBorderBrush))
-            { RelativeSource = new RelativeSource(RelativeSourceMode.Self), Priority = BindingPriority.Style });
+        { RelativeSource = new RelativeSource(RelativeSourceMode.Self), Priority = BindingPriority.Style });
+#endif
     }
 
     /// <inheritdoc/>
@@ -363,9 +372,9 @@ public class SelectableUserControl : ThemedUserControl, ICommandSource, IClickSe
         }
     }
 
-    #endregion
+#endregion
 
-    #endregion
+#endregion
 
     #region Click / Selection Handling
 
@@ -760,7 +769,11 @@ public class SelectableUserControl : ThemedUserControl, ICommandSource, IClickSe
     {
         base.OnPointerPressed(e);
 
+#if AVALONIA11
+        var pointerProperties = e.GetCurrentPoint(this).Properties;
+#else
         var pointerProperties = e.Properties; // e.GetCurrentPoint(this).Properties;
+#endif
 
         if (pointerProperties.IsRightButtonPressed)
         {
@@ -858,6 +871,15 @@ public class SelectableUserControl : ThemedUserControl, ICommandSource, IClickSe
         IsPressed = false;
     }
 
+#if AVALONIA11
+    /// <inheritdoc/>
+    protected override void OnLostFocus(RoutedEventArgs e)
+    {
+        base.OnLostFocus(e);
+
+        IsPressed = false;
+    }
+#else
     /// <inheritdoc/>
     protected override void OnLostFocus(FocusChangedEventArgs e)
     {
@@ -865,6 +887,7 @@ public class SelectableUserControl : ThemedUserControl, ICommandSource, IClickSe
 
         IsPressed = false;
     }
+#endif
 
 
 
@@ -916,7 +939,7 @@ public class SelectableUserControl : ThemedUserControl, ICommandSource, IClickSe
         Unhighlight();
     }
 
-    #endregion
+#endregion
 
-    #endregion
+#endregion
 }

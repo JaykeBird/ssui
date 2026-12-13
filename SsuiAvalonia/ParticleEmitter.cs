@@ -9,6 +9,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Threading;
 
 namespace SolidShineUi;
 
@@ -528,7 +529,7 @@ public class ParticleEmitter : TemplatedControl, IDisposable
     Action<ParticleEmitter> threadRun = (ParticleEmitter pe) =>
     {
         Task.WaitAll(new Task[] {
-            Task.Run(async () =>
+            Task.Run(() =>
             {
                 if (pe.enabled)
                 {
@@ -543,7 +544,7 @@ public class ParticleEmitter : TemplatedControl, IDisposable
 
                     if (pe.cullAll) // told to clear all particles
                     {
-                        pe.Dispatcher.Invoke(() =>
+                        Dispatcher.UIThread.Post(() =>
                         {
                             pe.g?.Children.Clear();
                         });
@@ -552,7 +553,7 @@ public class ParticleEmitter : TemplatedControl, IDisposable
 
                     if (pe.updateCounter <= 0)
                     {
-                        await pe.UpdateItems();
+                        pe.UpdateItems();
                         pe.updateCounter = pe.updateMax;
                     }
                 }
@@ -565,7 +566,7 @@ public class ParticleEmitter : TemplatedControl, IDisposable
     /// </summary>
     void Emit()
     {
-        Dispatcher.Invoke(() =>
+        Dispatcher.UIThread.Post(() =>
         {
             if (g == null) return;
 
@@ -652,9 +653,9 @@ public class ParticleEmitter : TemplatedControl, IDisposable
         return v;
     }
 
-    async Task UpdateItems()
+    void UpdateItems()
     {
-        await Dispatcher.InvokeAsync(new Action(() =>
+        Dispatcher.UIThread.Post(() =>
         {
             if (g == null) return;
 
@@ -735,7 +736,7 @@ public class ParticleEmitter : TemplatedControl, IDisposable
             {
                 g.Children.Remove(item);
             }
-        }));
+        });
 
     }
 
