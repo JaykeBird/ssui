@@ -467,6 +467,7 @@ public class ContextMenu : Avalonia.Controls.ContextMenu
 
             ApplyThemeBinding(MenuBackgroundProperty, SsuiTheme.PanelBackgroundProperty, theme);
             ApplyThemeBinding(HighlightBrushProperty, SsuiTheme.HighlightBrushProperty, theme);
+            ApplyThemeBinding(ClickBrushProperty, SsuiTheme.ClickBrushProperty, theme);
             ApplyThemeBinding(DisabledBrushProperty, SsuiTheme.DisabledForegroundProperty, theme);
             // ApplyThemeBinding(HighlightBorderBrushProperty, SsuiTheme.HighlightBorderBrushProperty, theme);
             ApplyThemeBinding(MenuItemCornerRadiusProperty, SsuiTheme.CornerRadiusProperty, theme);
