@@ -1,0 +1,30 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:flat="clr-namespace:SolidShineUi" >
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://SolidShineUi.Avalonia/Templates/Buttons.axaml" />
+        <ResourceInclude Source="avares://SolidShineUi.Avalonia/Templates/Menus.axaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- Add Resources Here -->
+    <Design.PreviewWith>
+        <Border Margin="10" >
+            <StackPanel>
+                <flat:ParticleEmitter Height="20" Width="20" Background="Orange" />
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="{x:Type flat:ParticleEmitter}" TargetType="flat:ParticleEmitter">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="ClipToBounds" Value="False" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate TargetType="{x:Type flat:ParticleEmitter}">
+                <Grid x:Name="grid" Background="{TemplateBinding Background}" />
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

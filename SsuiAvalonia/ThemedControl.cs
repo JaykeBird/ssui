@@ -6,12 +6,12 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Data;
 using Avalonia.Controls.Primitives;
-using System.Data;
 
 namespace SolidShineUi;
 
 /// <summary>
-/// An Avalonia control that has extra properties to apply theming from a <see cref="SsuiTheme"/>.
+/// An Avalonia control that has extra properties to apply theming from a <see cref="SolidShineUi.SsuiTheme"/>.
+/// <para/>
 /// For using SsuiTheme with a templated control, see <see cref="ThemedTemplatedControl"/>.
 /// </summary>
 public class ThemedControl : Control
@@ -349,7 +349,7 @@ public class ThemedControl : Control
 }
 
 /// <summary>
-/// An Avalonia templated control that has extra properties to apply theming from a <see cref="SsuiTheme"/>.
+/// An Avalonia templated control that has extra properties to apply theming from a <see cref="SolidShineUi.SsuiTheme"/>.
 /// </summary>
 public class ThemedTemplatedControl : TemplatedControl
 {
@@ -696,7 +696,7 @@ public class ThemedTemplatedControl : TemplatedControl
 }
 
 /// <summary>
-/// An Avalonia content control that has extra properties to apply theming from a <see cref="SsuiTheme"/>.
+/// An Avalonia content control that has extra properties to apply theming from a <see cref="SolidShineUi.SsuiTheme"/>.
 /// </summary>
 public class ThemedContentControl : ContentControl
 {
@@ -1043,7 +1043,7 @@ public class ThemedContentControl : ContentControl
 }
 
 /// <summary>
-/// An Avalonia user control that has extra properties to apply theming from a <see cref="SsuiTheme"/>.
+/// An Avalonia user control that has extra properties to apply theming from a <see cref="SolidShineUi.SsuiTheme"/>.
 /// </summary>
 public class ThemedUserControl : UserControl
 {

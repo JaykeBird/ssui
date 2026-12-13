@@ -35,6 +35,13 @@ namespace SsuiSampleAvalonia
             //{
             //    Debugger.Log(0, "UI", item.ToString() + "\n");
             //}
+
+            Closing += MainWindow_Closing;
+        }
+
+        private void MainWindow_Closing(object? sender, WindowClosingEventArgs e)
+        {
+            pe.Shutdown();
         }
 
         private async void FlatButton_Click(object? sender, RoutedEventArgs e)
@@ -122,6 +129,26 @@ namespace SsuiSampleAvalonia
                 mnuSelectFont.FontStyle = fsd.SelectedFontStyle;
                 mnuSelectFont.FontWeight = fsd.SelectedFontWeight;
             }
+        }
+
+        private void mnuParticles_Click(object? sender, RoutedEventArgs e)
+        {
+            pe.Start();
+        }
+
+        private void mnuParticlesPause_Click(object? sender, RoutedEventArgs e)
+        {
+            pe.Pause();
+        }
+
+        private void mnuParticlesClear_Click(object? sender, RoutedEventArgs e)
+        {
+            pe.Clear();
+        }
+
+        private void mnuParticlesResume_Click(object? sender, RoutedEventArgs e)
+        {
+            pe.Resume();
         }
     }
 }

@@ -66,11 +66,13 @@
             <TextBlock Text="Who" />
             <flat:SplitButton.Menu>
                 <flat:ContextMenu>
-                    <MenuItem Header="Item 1" />
-                    <MenuItem Header="Item 2" />
-                    <Separator />
                     <MenuItem Header="Select a color..." x:Name="mnuSelectColor" Click="mnuSelectColor_Click" />
                     <MenuItem Header="Select a font..." x:Name="mnuSelectFont" Click="mnuSelectFont_Click" />
+                    <Separator/>
+                    <MenuItem Header="Begin particles" x:Name="mnuParticles" Click="mnuParticles_Click" />
+                    <MenuItem Header="Pause particles" x:Name="mnuParticlesPause" Click="mnuParticlesPause_Click" />
+                    <MenuItem Header="Resume particles" x:Name="mnuParticlesResume" Click="mnuParticlesResume_Click" />
+                    <MenuItem Header="Clear particles" x:Name="mnuParticlesClear" Click="mnuParticlesClear_Click" />
                 </flat:ContextMenu>
             </flat:SplitButton.Menu>
         </flat:SplitButton>
@@ -113,5 +115,8 @@
                 </flat:SelectPanel>
             </flat:TabItem>
 		</flat:TabControl>
+
+        <flat:ParticleEmitter x:Name="pe" Grid.ColumnSpan="3" Grid.RowSpan="6"
+                              Width="100" Height="100" VerticalAlignment="Center" HorizontalAlignment="Center" />
     </Grid>
 </Window>
