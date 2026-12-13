@@ -732,51 +732,51 @@ public class SelectPanel : ThemedTemplatedControl, IAddChild
     /// <summary>
     /// Get or set the brush used when an item in this control is being clicked.
     /// </summary>
-    public IBrush ClickBrush { get => GetValue(ClickBrushProperty); set => SetValue(ClickBrushProperty, value); }
+    public IBrush? ClickBrush { get => GetValue(ClickBrushProperty); set => SetValue(ClickBrushProperty, value); }
 
     /// <summary>The backing styled property for <see cref="ClickBrush"/>. See the related property for details.</summary>
-    public static readonly StyledProperty<IBrush> ClickBrushProperty
-        = AvaloniaProperty.Register<SelectPanel, IBrush>(nameof(ClickBrush), Colors.LightSalmon.ToBrush());
+    public static readonly StyledProperty<IBrush?> ClickBrushProperty
+        = AvaloniaProperty.Register<SelectPanel, IBrush?>(nameof(ClickBrush), Colors.LightSalmon.ToBrush());
 
 
     /// <summary>
     /// Get or set the brush used when an item in this control is selected.
     /// </summary>
-    public IBrush SelectedBrush { get => GetValue(SelectedBrushProperty); set => SetValue(SelectedBrushProperty, value); }
+    public IBrush? SelectedBrush { get => GetValue(SelectedBrushProperty); set => SetValue(SelectedBrushProperty, value); }
 
     /// <summary>The backing styled property for <see cref="SelectedBrush"/>. See the related property for details.</summary>
-    public static readonly StyledProperty<IBrush> SelectedBrushProperty
-        = AvaloniaProperty.Register<SelectPanel, IBrush>(nameof(SelectedBrush), Colors.MistyRose.ToBrush());
+    public static readonly StyledProperty<IBrush?> SelectedBrushProperty
+        = AvaloniaProperty.Register<SelectPanel, IBrush?>(nameof(SelectedBrush), Colors.MistyRose.ToBrush());
 
 
     /// <summary>
     /// Get or set the brush used when an item in this control is highlighted (i.e. has the mouse over it or has keyboard focus).
     /// </summary>
-    public IBrush HighlightBrush { get => GetValue(HighlightBrushProperty); set => SetValue(HighlightBrushProperty, value); }
+    public IBrush? HighlightBrush { get => GetValue(HighlightBrushProperty); set => SetValue(HighlightBrushProperty, value); }
 
     /// <summary>The backing styled property for <see cref="HighlightBrush"/>. See the related property for details.</summary>
-    public static readonly StyledProperty<IBrush> HighlightBrushProperty
-        = AvaloniaProperty.Register<SelectPanel, IBrush>(nameof(HighlightBrush), Colors.Salmon.ToBrush());
+    public static readonly StyledProperty<IBrush?> HighlightBrushProperty
+        = AvaloniaProperty.Register<SelectPanel, IBrush?>(nameof(HighlightBrush), Colors.Salmon.ToBrush());
 
 
     /// <summary>
     /// Get or set the brush used for the background when this control is disabled.
     /// </summary>
-    public IBrush DisabledBrush { get => GetValue(DisabledBrushProperty); set => SetValue(DisabledBrushProperty, value); }
+    public IBrush? DisabledBrush { get => GetValue(DisabledBrushProperty); set => SetValue(DisabledBrushProperty, value); }
 
     /// <summary>The backing styled property for <see cref="DisabledBrush"/>. See the related property for details.</summary>
-    public static readonly StyledProperty<IBrush> DisabledBrushProperty
-        = AvaloniaProperty.Register<SelectPanel, IBrush>(nameof(DisabledBrush), Colors.Gray.ToBrush());
+    public static readonly StyledProperty<IBrush?> DisabledBrushProperty
+        = AvaloniaProperty.Register<SelectPanel, IBrush?>(nameof(DisabledBrush), Colors.Gray.ToBrush());
 
 
     /// <summary>
     /// Get or set the brush used for the border when this control is disabled.
     /// </summary>
-    public IBrush BorderDisabledBrush { get => GetValue(BorderDisabledBrushProperty); set => SetValue(BorderDisabledBrushProperty, value); }
+    public IBrush? BorderDisabledBrush { get => GetValue(BorderDisabledBrushProperty); set => SetValue(BorderDisabledBrushProperty, value); }
 
     /// <summary>The backing styled property for <see cref="BorderDisabledBrush"/>. See the related property for details.</summary>
-    public static readonly StyledProperty<IBrush> BorderDisabledBrushProperty
-        = AvaloniaProperty.Register<SelectPanel, IBrush>(nameof(BorderDisabledBrush), Colors.DarkGray.ToBrush());
+    public static readonly StyledProperty<IBrush?> BorderDisabledBrushProperty
+        = AvaloniaProperty.Register<SelectPanel, IBrush?>(nameof(BorderDisabledBrush), Colors.DarkGray.ToBrush());
 
 
     private static void ChildBrushChanged(SelectPanel sp, AvaloniaPropertyChangedEventArgs e)

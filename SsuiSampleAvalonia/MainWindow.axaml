@@ -90,31 +90,31 @@
         <flat:TabControl Grid.Row="5" Margin="10" BorderThickness="1" MinHeight="100" TabMinWidth="90" 
                          Grid.ColumnSpan="4" >
             <flat:TabItem Title="Title">
-				<Grid>
-					<TextBlock Text="Tab Content" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                <Grid>
+                    <TextBlock Text="Tab Content" VerticalAlignment="Center" HorizontalAlignment="Center" />
                 </Grid>
                 <flat:TabItem.TabContextMenu>
-					<flat:ContentContextMenu HorizontalContentAlignment="Center" SeparatorBrush="Brown" >
-						<MenuItem Header="Item 1" />
+                    <flat:ContentContextMenu HorizontalContentAlignment="Center" SeparatorBrush="Brown" >
+                        <MenuItem Header="Item 1" />
                         <MenuItem Header="Item 2" />
                         <flat:ContentContextMenu.Content>
-							<TextBlock Text="wow" Margin="20" />
+                            <TextBlock Text="wow" Margin="20" />
                         </flat:ContentContextMenu.Content>
                     </flat:ContentContextMenu>
                 </flat:TabItem.TabContextMenu>
             </flat:TabItem>
             <flat:TabItem Title="Title 2" CanClose="False" FontWeight="Bold" >
-				<Grid>
-					<TextBlock Text="Tab Content 2" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                <Grid>
+                    <TextBlock Text="Tab Content 2" VerticalAlignment="Center" HorizontalAlignment="Center" />
                 </Grid>
             </flat:TabItem>
             <flat:TabItem Title="SelectPanel" >
-				<flat:SelectPanel Margin="5">
-					<flat:SelectableItem Text="Item1" />
-					<flat:SelectableItem Text="Item2" />
+                <flat:SelectPanel Margin="5">
+                    <flat:SelectableItem Text="Item1" />
+                    <flat:SelectableItem Text="Item2" />
                 </flat:SelectPanel>
             </flat:TabItem>
-		</flat:TabControl>
+        </flat:TabControl>
 
         <flat:ParticleEmitter x:Name="pe" Grid.ColumnSpan="3" Grid.RowSpan="6"
                               Width="100" Height="100" VerticalAlignment="Center" HorizontalAlignment="Center" />

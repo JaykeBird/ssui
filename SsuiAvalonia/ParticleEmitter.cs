@@ -36,10 +36,6 @@ public class ParticleEmitter : TemplatedControl, IDisposable
             Name = "ParticleEmitter",
             IsBackground = false,
         };
-
-
-        //IsHitTestVisible = false;
-        //Focusable = false;
     }
 
     #region Variables / Fields

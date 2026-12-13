@@ -675,102 +675,102 @@ public class TabControl : ThemedTemplatedControl
     /// <summary>
     /// Get or set the background used for the content area of the TabControl.
     /// </summary>
-    public IBrush ContentAreaBackground { get => GetValue(ContentAreaBackgroundProperty); set => SetValue(ContentAreaBackgroundProperty, value); }
+    public IBrush? ContentAreaBackground { get => GetValue(ContentAreaBackgroundProperty); set => SetValue(ContentAreaBackgroundProperty, value); }
 
     /// <summary>The backing styled property for <see cref="ContentAreaBackground"/>. See the related property for details.</summary>
-    public static readonly StyledProperty<IBrush> ContentAreaBackgroundProperty
-        = AvaloniaProperty.Register<TabControl, IBrush>(nameof(ContentAreaBackground), Colors.White.ToBrush());
+    public static readonly StyledProperty<IBrush?> ContentAreaBackgroundProperty
+        = AvaloniaProperty.Register<TabControl, IBrush?>(nameof(ContentAreaBackground), Colors.White.ToBrush());
 
 
     /// <summary>
     /// Get or set the brush used for the background of a tab while it is highlighted (i.e. mouse over, keyboard focus).
     /// </summary>
-    public IBrush TabHighlightBrush { get => GetValue(TabHighlightBrushProperty); set => SetValue(TabHighlightBrushProperty, value); }
+    public IBrush? TabHighlightBrush { get => GetValue(TabHighlightBrushProperty); set => SetValue(TabHighlightBrushProperty, value); }
 
     /// <summary>The backing styled property for <see cref="TabHighlightBrush"/>. See the related property for details.</summary>
-    public static readonly StyledProperty<IBrush> TabHighlightBrushProperty
-        = AvaloniaProperty.Register<TabControl, IBrush>(nameof(TabHighlightBrush), Colors.Gainsboro.ToBrush());
+    public static readonly StyledProperty<IBrush?> TabHighlightBrushProperty
+        = AvaloniaProperty.Register<TabControl, IBrush?>(nameof(TabHighlightBrush), Colors.Gainsboro.ToBrush());
 
 
     /// <summary>
     /// Get or set the brush used for the borders of a tab while it is highlighted (i.e. mouse over, keyboard focus).
     /// </summary>
-    public IBrush TabBorderHighlightBrush { get => GetValue(TabBorderHighlightBrushProperty); set => SetValue(TabBorderHighlightBrushProperty, value); }
+    public IBrush? TabBorderHighlightBrush { get => GetValue(TabBorderHighlightBrushProperty); set => SetValue(TabBorderHighlightBrushProperty, value); }
 
     /// <summary>The backing styled property for <see cref="TabBorderHighlightBrush"/>. See the related property for details.</summary>
-    public static readonly StyledProperty<IBrush> TabBorderHighlightBrushProperty
-        = AvaloniaProperty.Register<TabControl, IBrush>(nameof(TabBorderHighlightBrush), Colors.DimGray.ToBrush());
+    public static readonly StyledProperty<IBrush?> TabBorderHighlightBrushProperty
+        = AvaloniaProperty.Register<TabControl, IBrush?>(nameof(TabBorderHighlightBrush), Colors.DimGray.ToBrush());
 
 
     /// <summary>
     /// Get or set the brush used for the borders of tabs. This is different from the <see cref="TemplatedControl.BorderBrush"/> 
     /// used for the rest of the TabControl.
     /// </summary>
-    public IBrush TabBorderBrush { get => GetValue(TabBorderBrushProperty); set => SetValue(TabBorderBrushProperty, value); }
+    public IBrush? TabBorderBrush { get => GetValue(TabBorderBrushProperty); set => SetValue(TabBorderBrushProperty, value); }
 
     /// <summary>The backing styled property for <see cref="TabBorderBrush"/>. See the related property for details.</summary>
-    public static readonly StyledProperty<IBrush> TabBorderBrushProperty
-        = AvaloniaProperty.Register<TabControl, IBrush>(nameof(TabBorderBrush), Colors.Black.ToBrush());
+    public static readonly StyledProperty<IBrush?> TabBorderBrushProperty
+        = AvaloniaProperty.Register<TabControl, IBrush?>(nameof(TabBorderBrush), Colors.Black.ToBrush());
 
 
     /// <summary>
     /// Get or set the brush used for the close glyph used in the tabs (where <see cref="TabItem.CanClose"/> is set to <c>true</c>).
     /// </summary>
-    public IBrush TabCloseBrush { get => GetValue(TabCloseBrushProperty); set => SetValue(TabCloseBrushProperty, value); }
+    public IBrush? TabCloseBrush { get => GetValue(TabCloseBrushProperty); set => SetValue(TabCloseBrushProperty, value); }
 
     /// <summary>The backing styled property for <see cref="TabCloseBrush"/>. See the related property for details.</summary>
-    public static readonly StyledProperty<IBrush> TabCloseBrushProperty
-        = AvaloniaProperty.Register<TabControl, IBrush>(nameof(TabCloseBrush), Colors.Black.ToBrush());
+    public static readonly StyledProperty<IBrush?> TabCloseBrushProperty
+        = AvaloniaProperty.Register<TabControl, IBrush?>(nameof(TabCloseBrush), Colors.Black.ToBrush());
 
 
     /// <summary>
     /// Get or set the brush used for the background of a tab. Individual tabs can overwrite their backgrounds by changing <see cref="TabItem.TabBackground"/>.
     /// </summary>
-    public IBrush TabBackground { get => GetValue(TabBackgroundProperty); set => SetValue(TabBackgroundProperty, value); }
+    public IBrush? TabBackground { get => GetValue(TabBackgroundProperty); set => SetValue(TabBackgroundProperty, value); }
 
     /// <summary>The backing styled property for <see cref="TabBackground"/>. See the related property for details.</summary>
-    public static readonly StyledProperty<IBrush> TabBackgroundProperty
-        = AvaloniaProperty.Register<TabControl, IBrush>(nameof(TabBackground), Colors.LightGray.ToBrush());
+    public static readonly StyledProperty<IBrush?> TabBackgroundProperty
+        = AvaloniaProperty.Register<TabControl, IBrush?>(nameof(TabBackground), Colors.LightGray.ToBrush());
 
 
     /// <summary>
     /// Get or set the brush used for the background of a selected tab.
     /// </summary>
-    public IBrush SelectedTabBackground { get => GetValue(SelectedTabBackgroundProperty); set => SetValue(SelectedTabBackgroundProperty, value); }
+    public IBrush? SelectedTabBackground { get => GetValue(SelectedTabBackgroundProperty); set => SetValue(SelectedTabBackgroundProperty, value); }
 
     /// <summary>The backing styled property for <see cref="SelectedTabBackground"/>. See the related property for details.</summary>
-    public static readonly StyledProperty<IBrush> SelectedTabBackgroundProperty
-        = AvaloniaProperty.Register<TabControl, IBrush>(nameof(SelectedTabBackground), Colors.White.ToBrush());
+    public static readonly StyledProperty<IBrush?> SelectedTabBackgroundProperty
+        = AvaloniaProperty.Register<TabControl, IBrush?>(nameof(SelectedTabBackground), Colors.White.ToBrush());
 
 
     /// <summary>
     /// Get or set the brush used for buttons in the TabControl, when they are highlighted (i.e. mouse over).
     /// </summary>
-    public IBrush ButtonHighlightBackground { get => GetValue(ButtonHighlightBackgroundProperty); set => SetValue(ButtonHighlightBackgroundProperty, value); }
+    public IBrush? ButtonHighlightBackground { get => GetValue(ButtonHighlightBackgroundProperty); set => SetValue(ButtonHighlightBackgroundProperty, value); }
 
     /// <summary>The backing styled property for <see cref="ButtonHighlightBackground"/>. See the related property for details.</summary>
-    public static readonly StyledProperty<IBrush> ButtonHighlightBackgroundProperty
-        = AvaloniaProperty.Register<TabControl, IBrush>(nameof(ButtonHighlightBackground), Colors.Silver.ToBrush());
+    public static readonly StyledProperty<IBrush?> ButtonHighlightBackgroundProperty
+        = AvaloniaProperty.Register<TabControl, IBrush?>(nameof(ButtonHighlightBackground), Colors.Silver.ToBrush());
 
 
     /// <summary>
     /// Get or set the brush used for the borders of buttons in the TabControl, when they are highlighted (i.e. mouse over).
     /// </summary>
-    public IBrush ButtonBorderHighlightBrush { get => GetValue(ButtonBorderHighlightBrushProperty); set => SetValue(ButtonBorderHighlightBrushProperty, value); }
+    public IBrush? ButtonBorderHighlightBrush { get => GetValue(ButtonBorderHighlightBrushProperty); set => SetValue(ButtonBorderHighlightBrushProperty, value); }
 
     /// <summary>The backing styled property for <see cref="ButtonBorderHighlightBrush"/>. See the related property for details.</summary>
-    public static readonly StyledProperty<IBrush> ButtonBorderHighlightBrushProperty
-        = AvaloniaProperty.Register<TabControl, IBrush>(nameof(ButtonBorderHighlightBrush), Colors.DimGray.ToBrush());
+    public static readonly StyledProperty<IBrush?> ButtonBorderHighlightBrushProperty
+        = AvaloniaProperty.Register<TabControl, IBrush?>(nameof(ButtonBorderHighlightBrush), Colors.DimGray.ToBrush());
 
 
     /// <summary>
     /// Get or set the brush used for buttons in the TabControl, when they are being clicked (i.e. mouse down, key down).
     /// </summary>
-    public IBrush ButtonClickBrush { get => GetValue(ButtonClickBrushProperty); set => SetValue(ButtonClickBrushProperty, value); }
+    public IBrush? ButtonClickBrush { get => GetValue(ButtonClickBrushProperty); set => SetValue(ButtonClickBrushProperty, value); }
 
     /// <summary>The backing styled property for <see cref="ButtonClickBrush"/>. See the related property for details.</summary>
-    public static readonly StyledProperty<IBrush> ButtonClickBrushProperty
-        = AvaloniaProperty.Register<TabControl, IBrush>(nameof(ButtonClickBrush), Colors.LightGray.ToBrush());
+    public static readonly StyledProperty<IBrush?> ButtonClickBrushProperty
+        = AvaloniaProperty.Register<TabControl, IBrush?>(nameof(ButtonClickBrush), Colors.LightGray.ToBrush());
 
     #endregion
 
